@@ -1,0 +1,32 @@
+name: Common Crawl company test (one-off research)
+
+on:
+  push:
+    branches: ["claude/project-thread-3rlqk0"]
+    paths: ["research/cc_test.py", ".github/workflows/cc-test.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python research/cc_test.py
+        env:
+          BUDGET_MIN: "270"
+          KNOWN_CSV: research/known_companies.csv
+      - name: Save results to this branch
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -f research/cc-test || true
+          git commit -m "Common Crawl test results [skip ci]" || exit 0
+          git push
