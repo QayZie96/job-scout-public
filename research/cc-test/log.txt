@@ -1,0 +1,72 @@
+Workable apply.workable.com/* CC-MAIN-2026-47: 5/8 pages, 0 Workable boards so far
+Workable apply.workable.com/* CC-MAIN-2026-43: 3/6 pages, 0 Workable boards so far
+Workable workable.com CC-MAIN-2026-47: 6/10 pages, 0 Workable boards so far
+Workable workable.com CC-MAIN-2026-43: 10/13 pages, 0 Workable boards so far
+Greenhouse boards.greenhouse.io/* CC-MAIN-2026-47: 6/6 pages, 0 Greenhouse boards so far
+Greenhouse boards.greenhouse.io/* CC-MAIN-2026-43: 6/6 pages, 0 Greenhouse boards so far
+Greenhouse job-boards.greenhouse.io/* CC-MAIN-2026-47: 20/22 pages, 126 Greenhouse boards so far
+Greenhouse job-boards.greenhouse.io/* CC-MAIN-2026-43: 21/21 pages, 186 Greenhouse boards so far
+Greenhouse job-boards.eu.greenhouse.io/* CC-MAIN-2026-47: 3/3 pages, 187 Greenhouse boards so far
+Greenhouse job-boards.eu.greenhouse.io/* CC-MAIN-2026-43: 3/3 pages, 187 Greenhouse boards so far
+Lever jobs.lever.co/* CC-MAIN-2026-47: 0/1 pages, 0 Lever boards so far
+Lever jobs.lever.co/* CC-MAIN-2026-43: 0/1 pages, 0 Lever boards so far
+Lever jobs.eu.lever.co/* CC-MAIN-2026-47: 0/1 pages, 0 Lever boards so far
+Lever jobs.eu.lever.co/* CC-MAIN-2026-43: 0/1 pages, 0 Lever boards so far
+Ashby jobs.ashbyhq.com/* CC-MAIN-2026-47: 0/3 pages, 0 Ashby boards so far
+Ashby jobs.ashbyhq.com/* CC-MAIN-2026-43: 0/2 pages, 0 Ashby boards so far
+SmartRecruiters jobs.smartrecruiters.com/* CC-MAIN-2026-47: 0/3 pages, 0 SmartRecruiters boards so far
+SmartRecruiters jobs.smartrecruiters.com/* CC-MAIN-2026-43: 0/2 pages, 0 SmartRecruiters boards so far
+SmartRecruiters careers.smartrecruiters.com/* CC-MAIN-2026-47: 0/1 pages, 0 SmartRecruiters boards so far
+SmartRecruiters careers.smartrecruiters.com/* CC-MAIN-2026-43: 0/1 pages, 0 SmartRecruiters boards so far
+Teamtailor teamtailor.com CC-MAIN-2026-47: 0/8 pages, 0 Teamtailor boards so far
+Teamtailor teamtailor.com CC-MAIN-2026-43: 0/7 pages, 0 Teamtailor boards so far
+Personio jobs.personio.de CC-MAIN-2026-47: 0/6 pages, 0 Personio boards so far
+Personio jobs.personio.de CC-MAIN-2026-43: 0/5 pages, 0 Personio boards so far
+Personio jobs.personio.com CC-MAIN-2026-47: 0/5 pages, 0 Personio boards so far
+Personio jobs.personio.com CC-MAIN-2026-43: 0/5 pages, 0 Personio boards so far
+Recruitee recruitee.com CC-MAIN-2026-47: 0/4 pages, 0 Recruitee boards so far
+Recruitee recruitee.com CC-MAIN-2026-43: 0/4 pages, 0 Recruitee boards so far
+Breezy breezy.hr CC-MAIN-2026-47: 0/1 pages, 0 Breezy boards so far
+Breezy breezy.hr CC-MAIN-2026-43: 0/1 pages, 0 Breezy boards so far
+Checking 187 boards
+0/187 checked, 0 boards with Greek jobs
+# Common Crawl test results
+
+| Hiring system | Boards found | Boards read | Boards with open jobs | Boards with jobs in Greece | Jobs in Greece |
+| --- | --- | --- | --- | --- | --- |
+| Greenhouse | 187 | 187 | 181 | 8 | 46 |
+
+Total boards with Greek jobs: 8; not obviously in the current list: 8; jobs in Greece: 46.
+
+## Index coverage
+
+- Workable apply.workable.com/* CC-MAIN-2026-47: 5/8 index pages
+- Workable apply.workable.com/* CC-MAIN-2026-43: 3/6 index pages
+- Workable workable.com CC-MAIN-2026-47: 6/10 index pages
+- Workable workable.com CC-MAIN-2026-43: 10/13 index pages
+- Greenhouse boards.greenhouse.io/* CC-MAIN-2026-47: 6/6 index pages
+- Greenhouse boards.greenhouse.io/* CC-MAIN-2026-43: 6/6 index pages
+- Greenhouse job-boards.greenhouse.io/* CC-MAIN-2026-47: 20/22 index pages
+- Greenhouse job-boards.greenhouse.io/* CC-MAIN-2026-43: 21/21 index pages
+- Greenhouse job-boards.eu.greenhouse.io/* CC-MAIN-2026-47: 3/3 index pages
+- Greenhouse job-boards.eu.greenhouse.io/* CC-MAIN-2026-43: 3/3 index pages
+- Lever jobs.lever.co/* CC-MAIN-2026-47: 0/1 index pages
+- Lever jobs.lever.co/* CC-MAIN-2026-43: 0/1 index pages
+- Lever jobs.eu.lever.co/* CC-MAIN-2026-47: 0/1 index pages
+- Lever jobs.eu.lever.co/* CC-MAIN-2026-43: 0/1 index pages
+- Ashby jobs.ashbyhq.com/* CC-MAIN-2026-47: 0/3 index pages
+- Ashby jobs.ashbyhq.com/* CC-MAIN-2026-43: 0/2 index pages
+- SmartRecruiters jobs.smartrecruiters.com/* CC-MAIN-2026-47: 0/3 index pages
+- SmartRecruiters jobs.smartrecruiters.com/* CC-MAIN-2026-43: 0/2 index pages
+- SmartRecruiters careers.smartrecruiters.com/* CC-MAIN-2026-47: 0/1 index pages
+- SmartRecruiters careers.smartrecruiters.com/* CC-MAIN-2026-43: 0/1 index pages
+- Teamtailor teamtailor.com CC-MAIN-2026-47: 0/8 index pages
+- Teamtailor teamtailor.com CC-MAIN-2026-43: 0/7 index pages
+- Personio jobs.personio.de CC-MAIN-2026-47: 0/6 index pages
+- Personio jobs.personio.de CC-MAIN-2026-43: 0/5 index pages
+- Personio jobs.personio.com CC-MAIN-2026-47: 0/5 index pages
+- Personio jobs.personio.com CC-MAIN-2026-43: 0/5 index pages
+- Recruitee recruitee.com CC-MAIN-2026-47: 0/4 index pages
+- Recruitee recruitee.com CC-MAIN-2026-43: 0/4 index pages
+- Breezy breezy.hr CC-MAIN-2026-47: 0/1 index pages
+- Breezy breezy.hr CC-MAIN-2026-43: 0/1 index pages
