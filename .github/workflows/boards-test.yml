@@ -1,0 +1,30 @@
+name: Board scan (one-off research)
+
+on:
+  push:
+    branches: ["claude/project-thread-pzqcdw"]
+    paths: ["research/boards/**", ".github/workflows/boards-test.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python research/boards/boards_scan.py
+      - name: Save results to this branch
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -f research/boards-test || true
+          git commit -m "Board scan results [skip ci]" || exit 0
+          git pull --rebase || true
+          git push
