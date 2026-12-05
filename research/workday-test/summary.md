@@ -1,50 +1,12 @@
-# Workday test
+# Workday test, round 2
 
-- Companies tried: 46; Workday site found: 1; with jobs in Greece: 0
-
-- Pfizer: site not found, 0 in Greece (of 0)
-- GSK: site not found, 0 in Greece (of 0)
-- AstraZeneca: site not found, 0 in Greece (of 0)
-- Johnson & Johnson: site not found, 0 in Greece (of 0)
-- Sanofi: site not found, 0 in Greece (of 0)
-- Novartis: site not found, 0 in Greece (of 0)
-- Citi: site not found, 0 in Greece (of 0)
-- Accenture: site not found, 0 in Greece (of 0)
-- Kraft Heinz: site not found, 0 in Greece (of 0)
-- Diageo: site not found, 0 in Greece (of 0)
-- Mondelez: site not found, 0 in Greece (of 0)
-- PepsiCo: site not found, 0 in Greece (of 0)
-- Philip Morris International: site not found, 0 in Greece (of 0)
-- Roche: site not found, 0 in Greece (of 0)
-- Bayer: site not found, 0 in Greece (of 0)
-- AbbVie: site not found, 0 in Greece (of 0)
-- HP: site not found, 0 in Greece (of 0)
-- Hewlett Packard Enterprise: site not found, 0 in Greece (of 0)
-- Dell: site not found, 0 in Greece (of 0)
-- Cisco: site not found, 0 in Greece (of 0)
-- Salesforce: salesforce.wd12.myworkdayjobs.com/External_Career_Site, 0 in Greece (of 1522)
-- Mastercard: site not found, 0 in Greece (of 0)
-- Visa: site not found, 0 in Greece (of 0)
-- Unilever: site not found, 0 in Greece (of 0)
-- Nestle: site not found, 0 in Greece (of 0)
-- Heineken: site not found, 0 in Greece (of 0)
-- Coca-Cola HBC: site not found, 0 in Greece (of 0)
-- Procter & Gamble: site not found, 0 in Greece (of 0)
-- Danone: site not found, 0 in Greece (of 0)
-- Siemens Healthineers: site not found, 0 in Greece (of 0)
-- Philips: site not found, 0 in Greece (of 0)
-- Ericsson: site not found, 0 in Greece (of 0)
-- Nokia: site not found, 0 in Greece (of 0)
-- Booking.com: site not found, 0 in Greece (of 0)
-- Amgen: site not found, 0 in Greece (of 0)
-- Merck (MSD): site not found, 0 in Greece (of 0)
-- Takeda: site not found, 0 in Greece (of 0)
-- Lilly: site not found, 0 in Greece (of 0)
-- Viatris: site not found, 0 in Greece (of 0)
-- Teva: site not found, 0 in Greece (of 0)
-- Thermo Fisher: site not found, 0 in Greece (of 0)
-- Deutsche Bank: site not found, 0 in Greece (of 0)
-- Kyndryl: site not found, 0 in Greece (of 0)
-- Canon: site not found, 0 in Greece (of 0)
-- Samsung: site not found, 0 in Greece (of 0)
-- Intel: site not found, 0 in Greece (of 0)
+- NRF (shipping finance, Athens) (Workday nrf.wd3.myworkdayjobs.com/External): 0 in Greece of 0 read. HTTPError: 429 Client Error: Too Many Requests for url: https://nrf.wd3.myworkdayjobs.com/wday/cxs/nrf/External/jobs 
+- Ticketmaster (Live Nation) (Workday livenation.wd1.myworkdayjobs.com/TMExternalSite): 0 in Greece of 0 read. HTTPError: 429 Client Error: Too Many Requests for url: https://livenation.wd1.myworkdayjobs.com/wday/cxs/livenation/TMExternalSite/jobs 
+- Live Nation (Workday livenation.wd1.myworkdayjobs.com/LNExternalSite): 0 in Greece of 0 read. HTTPError: 429 Client Error: Too Many Requests for url: https://livenation.wd1.myworkdayjobs.com/wday/cxs/livenation/LNExternalSite/jobs 
+- Concentrix (Workday cnx.wd1.myworkdayjobs.com/external_global): 0 in Greece of 0 read. HTTPError: 429 Client Error: Too Many Requests for url: https://cnx.wd1.myworkdayjobs.com/wday/cxs/cnx/external_global/jobs 
+- Diageo (Workday diageo.wd3.myworkdayjobs.com/Diageo_Careers): 0 in Greece of 0 read. HTTPError: 429 Client Error: Too Many Requests for url: https://diageo.wd3.myworkdayjobs.com/wday/cxs/diageo/Diageo_Careers/jobs 
+- IQVIA (Workday iqvia.wd1.myworkdayjobs.com/IQVIA): 0 in Greece of 0 read. HTTPError: 429 Client Error: Too Many Requests for url: https://iqvia.wd1.myworkdayjobs.com/wday/cxs/iqvia/IQVIA/jobs 
+- Hewlett Packard Enterprise (Workday hpe.wd5.myworkdayjobs.com/ACJobSite): 0 in Greece of 0 read. HTTPError: 429 Client Error: Too Many Requests for url: https://hpe.wd5.myworkdayjobs.com/wday/cxs/hpe/ACJobSite/jobs 
+- Salesforce (Workday salesforce.wd12.myworkdayjobs.com/External_Career_Site): 0 in Greece of 96 read.  
+- Vodafone (SuccessFactors opportunities.vodafone.com): 20 in Greece of 100 read.  Finance AI Transformation Specialist (Athens, GR); Data Platforms Senior Engineer (Athens, GR); Cyber SbD Supervisor (Athens, GR)
+- Coca-Cola HBC (SuccessFactors careers.coca-colahellenic.com): 0 in Greece of 0 read. HTTPError: 404 Client Error: Not Found for url: https://careers.coca-colahellenic.com/services/rss/job/?locale=en_US&keywords=%28operations%29 

@@ -1,47 +1,11 @@
-company,board,total,greece
-Pfizer,,0,0
-GSK,,0,0
-AstraZeneca,,0,0
-Johnson & Johnson,,0,0
-Sanofi,,0,0
-Novartis,,0,0
-Citi,,0,0
-Accenture,,0,0
-Kraft Heinz,,0,0
-Diageo,,0,0
-Mondelez,,0,0
-PepsiCo,,0,0
-Philip Morris International,,0,0
-Roche,,0,0
-Bayer,,0,0
-AbbVie,,0,0
-HP,,0,0
-Hewlett Packard Enterprise,,0,0
-Dell,,0,0
-Cisco,,0,0
-Salesforce,salesforce.wd12.myworkdayjobs.com/External_Career_Site,1522,0
-Mastercard,,0,0
-Visa,,0,0
-Unilever,,0,0
-Nestle,,0,0
-Heineken,,0,0
-Coca-Cola HBC,,0,0
-Procter & Gamble,,0,0
-Danone,,0,0
-Siemens Healthineers,,0,0
-Philips,,0,0
-Ericsson,,0,0
-Nokia,,0,0
-Booking.com,,0,0
-Amgen,,0,0
-Merck (MSD),,0,0
-Takeda,,0,0
-Lilly,,0,0
-Viatris,,0,0
-Teva,,0,0
-Thermo Fisher,,0,0
-Deutsche Bank,,0,0
-Kyndryl,,0,0
-Canon,,0,0
-Samsung,,0,0
-Intel,,0,0
+company,ats,board,jobs,greece,error,sample
+"NRF (shipping finance, Athens)",Workday,nrf.wd3.myworkdayjobs.com/External,0,0,HTTPError: 429 Client Error: Too Many Requests for url: https://nrf.wd3.myworkdayjobs.com/wday/cxs/nrf/External/jobs,
+Ticketmaster (Live Nation),Workday,livenation.wd1.myworkdayjobs.com/TMExternalSite,0,0,HTTPError: 429 Client Error: Too Many Requests for url: https://livenation.wd1.myworkdayjobs.com/wday/cxs/livenation/TMExternalSite/jobs,
+Live Nation,Workday,livenation.wd1.myworkdayjobs.com/LNExternalSite,0,0,HTTPError: 429 Client Error: Too Many Requests for url: https://livenation.wd1.myworkdayjobs.com/wday/cxs/livenation/LNExternalSite/jobs,
+Concentrix,Workday,cnx.wd1.myworkdayjobs.com/external_global,0,0,HTTPError: 429 Client Error: Too Many Requests for url: https://cnx.wd1.myworkdayjobs.com/wday/cxs/cnx/external_global/jobs,
+Diageo,Workday,diageo.wd3.myworkdayjobs.com/Diageo_Careers,0,0,HTTPError: 429 Client Error: Too Many Requests for url: https://diageo.wd3.myworkdayjobs.com/wday/cxs/diageo/Diageo_Careers/jobs,
+IQVIA,Workday,iqvia.wd1.myworkdayjobs.com/IQVIA,0,0,HTTPError: 429 Client Error: Too Many Requests for url: https://iqvia.wd1.myworkdayjobs.com/wday/cxs/iqvia/IQVIA/jobs,
+Hewlett Packard Enterprise,Workday,hpe.wd5.myworkdayjobs.com/ACJobSite,0,0,HTTPError: 429 Client Error: Too Many Requests for url: https://hpe.wd5.myworkdayjobs.com/wday/cxs/hpe/ACJobSite/jobs,
+Salesforce,Workday,salesforce.wd12.myworkdayjobs.com/External_Career_Site,96,0,,
+Vodafone,SuccessFactors,opportunities.vodafone.com,100,20,,"Finance AI Transformation Specialist (Athens, GR); Data Platforms Senior Engineer (Athens, GR); Cyber SbD Supervisor (Athens, GR)"
+Coca-Cola HBC,SuccessFactors,careers.coca-colahellenic.com,0,0,HTTPError: 404 Client Error: Not Found for url: https://careers.coca-colahellenic.com/services/rss/job/?locale=en_US&keywords=%28operations%29,
