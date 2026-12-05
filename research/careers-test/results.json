@@ -1,0 +1,268 @@
+[
+ {
+  "kind": "SF",
+  "host": "careers.eurobank.gr",
+  "jobs": 6,
+  "greek": 6,
+  "error": ""
+ },
+ {
+  "kind": "SF",
+  "host": "jobs.aegeanair.com",
+  "jobs": 10,
+  "greek": 10,
+  "error": ""
+ },
+ {
+  "kind": "SF",
+  "host": "careers.titan-cement.com",
+  "jobs": 0,
+  "greek": 0,
+  "error": "SSLError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.metlen.com",
+  "jobs": 46,
+  "greek": 32,
+  "error": ""
+ },
+ {
+  "kind": "SF",
+  "host": "careers.metlengroup.com",
+  "jobs": 0,
+  "greek": 0,
+  "error": "SSLError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.alpha.gr",
+  "jobs": 23,
+  "greek": 22,
+  "error": ""
+ },
+ {
+  "kind": "SF",
+  "host": "careers.cosmote.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.ote.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.helleniqenergy.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.motoroil.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "SSLError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.coca-colahellenic.com",
+  "jobs": 0,
+  "greek": 0,
+  "error": "HTTP 404"
+ },
+ {
+  "kind": "SF",
+  "host": "jobs.coca-colahellenic.com",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.nbg.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.piraeusbank.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.ppcgroup.com",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.intralot.com",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.lamdadev.com",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.kotsovolos.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.sklavenitis.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.jumbo.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.ab.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "HTTP 404"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.mytilineos.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.allwyn.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.opap.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectTimeout"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.hellenic-train.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.elvalhalcor.com",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.cenergyholdings.com",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.interamerican.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.ethniki-asfalistiki.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.nnhellas.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.athensairport.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.aia.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "HTTP 404"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.hygeia.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.fourlis.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "HTTP 403"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.sarantis.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.vianex.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "careers.lidl.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ },
+ {
+  "kind": "SF",
+  "host": "jobs.lidl.gr",
+  "jobs": 0,
+  "greek": 0,
+  "error": "ConnectionError"
+ }
+]
