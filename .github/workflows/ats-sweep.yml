@@ -1,9 +1,9 @@
-name: Career sites test (one-off research)
+name: ATS sweep (one-off research)
 
 on:
   push:
     branches: ["claude/project-thread-pzqcdw"]
-    paths: ["research/careers/**", ".github/workflows/careers-test.yml"]
+    paths: ["research/ats-sweep/**", ".github/workflows/ats-sweep-test.yml"]
 
 permissions:
   contents: write
@@ -11,20 +11,20 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: pip install requests
-      - run: python research/careers/probe.py
+      - run: python research/ats-sweep/sweep.py
       - name: Save results to this branch
         if: always()
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add -f research/careers-test || true
-          git commit -m "Career sites test results [skip ci]" || exit 0
+          git add -f research/ats-sweep-test || true
+          git commit -m "ATS sweep results [skip ci]" || exit 0
           git pull --rebase || true
           git push
