@@ -18,6 +18,9 @@ BOARDS = [
  ("Salesforce", "Workday", "salesforce.wd12.myworkdayjobs.com/External_Career_Site"),
  ("Vodafone", "SuccessFactors", "opportunities.vodafone.com"),
  ("Coca-Cola HBC", "SuccessFactors", "careers.coca-colahellenic.com"),
+ ("TaskUs", "Workday", "taskus.wd1.myworkdayjobs.com/Careers"),
+ ("SAP", "SuccessFactors", "jobs.sap.com"),
+ ("EY", "SuccessFactors", "careers.ey.com"),
 ]
 US = re.compile(r"\b(GA|Georgia|OH|Ohio|TX|Texas|TN|AL|PA)\b")
 def greek(loc): return bool(loc) and not US.search(loc) and "Greece" in country(loc)
