@@ -1,0 +1,30 @@
+name: JobPosting markup test (one-off research)
+
+on:
+  push:
+    branches: ["claude/project-thread-pzqcdw"]
+    paths: ["research/jsonld/**", ".github/workflows/jsonld-test.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python research/jsonld/jsonld_test.py
+      - name: Save results to this branch
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -f research/jsonld-test || true
+          git commit -m "JobPosting test results [skip ci]" || exit 0
+          git pull --rebase || true
+          git push
