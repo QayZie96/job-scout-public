@@ -1,0 +1,40 @@
+robots.txt www.amcham.gr: allowed for https://www.amcham.gr/chamber-directory/DIR2026.pdf
+AmCham PDF 17838 KB
+AmCham PDF 159 pages
+member pages 140..153
+AmCham: 2 websites
+robots.txt elevategreece.gov.gr: allowed for https://elevategreece.gov.gr/the-startup-database/
+elevate: 4 JSON/XHR calls, 611 table rows
+   POST 200 2161407B https://elevategreece.gov.gr/wp-admin/admin-ajax.php
+   POST 200 15B https://www.google-analytics.com/j/collect?v=1&_v=j102&a=609095138&t=pageview&_s=1&dl=https%3A%2F%2Felevategreece.gov.gr%2Fthe-startup-database%2F&ul=en-us&dt=The%20Startup%20Database%20-%20Elevate%20
+   GET 200 3B https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true
+   POST 204 0B https://www.google-analytics.com/g/collect?v=2&tid=G-C9LC3LG9KJ&gtm=45je6c21v9111295838za20gxf1&_p=1796430819933&gcd=13l3l3l3l2l1&npa=0&dma=0&_eu=EBAI&cid=164456265.1796430820&frm=0&ir=1&ngs=1&pscdl=n
+elevate: 611 companies read, 603 with a website
+robots.txt athexgroup.gr: allowed for https://athexgroup.gr/companies
+athex: 2 JSON/XHR calls, 0 table rows
+   POST 200 0B https://athens.euronext.com/cdn-cgi/challenge-platform/h/g/jsd/oneshot/8eb8d769d22a/0.3797738928857971:1796427326:t-x9fNP2PZYJTu9eMB71WlhPTrfBIxVbKtd64vEIyDw/a64efa3d3c25a221
+   POST 204 0B https://athens.euronext.com/cdn-cgi/rum?
+athex: 0 companies read, 0 with a website
+candidates: 613 read, 287 unique, 285 not in the current list
+checked 40/285: 1 with a feed so far
+checked 80/285: 1 with a feed so far
+checked 120/285: 2 with a feed so far
+checked 160/285: 2 with a feed so far
+checked 200/285: 4 with a feed so far
+detect budget used up
+# Company-list test results
+
+| List | Companies read | New (not in list) | Checked | With a job feed | With jobs in Greece |
+| --- | --- | --- | --- | --- | --- |
+| AmCham | 2 | 2 | 2 | 0 | 0 |
+| elevate | 611 | 283 | 198 | 4 | 0 |
+
+Jobs in Greece from new companies: 0
+By hiring system: {'Personio': 1, 'Greenhouse': 1, 'Breezy': 1, 'Lever': 1}
+
+## Top new companies
+
+- Abacus Innovations Team P.C. (ai-team.gr): Personio ai-team.jobs.personio.de, 3 jobs, 0 in Greece
+- ANTENNA ΕΚΔΟΤΙΚΗ ΕΠΙΧΕΙΡΗΣΗ ΒΙΒΛΙΩΝ ΜΟΝΟΠΡΟΣΩΠΗ ΙΔΙΩΤΙΚΗ ΚΕΦΑΛΑΙΟΥΧΙΚΗ ΕΤΑΙΡΕΙΑ (jukebooks.gr): Greenhouse antenna, 5 jobs, 0 in Greece
+- CaptainBook (captainbook.io): Breezy captainbook, 1 jobs, 0 in Greece
+- Circuits Integrated Hellas IKE (linkedin.com): Lever linkedin, 23 jobs, 0 in Greece

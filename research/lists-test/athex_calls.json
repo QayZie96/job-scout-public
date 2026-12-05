@@ -1,0 +1,20 @@
+[
+ {
+  "url": "https://athens.euronext.com/cdn-cgi/challenge-platform/h/g/jsd/oneshot/8eb8d769d22a/0.3797738928857971:1796427326:t-x9fNP2PZYJTu9eMB71WlhPTrfBIxVbKtd64vEIyDw/a64efa3d3c25a221",
+  "method": "POST",
+  "status": 200,
+  "type": "text/plain; charset=UTF-8",
+  "size": 0,
+  "post": "PFtNKhtWw3qZH$5kfmtJ16F1CieslzDw8+bZuJ4hrluG9Lk0CNzWXfaes3a1+o$U8lDqcT+aaYqobN6CXYuztLbmUZ1vP4cfmBvdb2pCxwlU8O-6QhlPZec5wTnwPE2rOOz8vNUQAxbndv90rFEUgU+qdu06hp+Z$2TrPb7C9ossH7Yqy0yJxj$-t4SWfyhoGiZnvIrXz9w+jMNp0JPMLW$YMabmC+YtXMmAxayqR7nARZ$Xn2psm8h6fgEJio0prz3j41hvQYovWGdJHQGs$GihUbWIXUa8U$Pdhc-A-LTlmRZ4dyC2wGWjoThULO7Mo0y-OPOPJxl3YzuO3mBnWN15pH4sBx9bl+vbXbek4gIvmjzqEz+h9ft5ccR1uGODD0y0tZkrBzXRQtmposjHowEwqX5uNGRdhLXo$8kqXuoeUyC8lXGb2vOGyZxW3Y7XLAW3GRyoYp2SC$WsX-2rlSR2nv+3Gheq02rTIrwCsZ6Ye$qz$yHx",
+  "head": ""
+ },
+ {
+  "url": "https://athens.euronext.com/cdn-cgi/rum?",
+  "method": "POST",
+  "status": 204,
+  "type": "text/plain",
+  "size": 0,
+  "post": "{\"startTime\":1796430995428,\"pageloadId\":\"0a988e93-ec03-41a4-a5dd-b48b412c24e5\",\"eventType\":1,\"nt\":\"navigate\",\"location\":\"https://athens.euronext.com/companies\",\"versions\":{\"fl\":\"2024.11.0\",\"js\":\"2026.10.1\",\"timings\":2},\"memory\":{\"totalJSHeapSize\":11200000,\"usedJSHeapSize\":10000000,\"jsHeapSizeLimit\":3760000000},\"firstPaint\":800,\"firstContentfulPaint\":800,\"timingsV2\":{\"nextHopProtocol\":\"h2\",\"domainLookupStart\":586,\"domainLookupEnd\":586,\"connectStart\":586,\"connectEnd\":607,\"secureConnectionStart\":59",
+  "head": ""
+ }
+]

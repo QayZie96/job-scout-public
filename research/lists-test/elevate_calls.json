@@ -1,0 +1,38 @@
+[
+ {
+  "url": "https://maps.googleapis.com/maps/api/mapsjs/gen_204?csp_test=true",
+  "method": "GET",
+  "status": 200,
+  "type": "application/json; charset=UTF-8",
+  "size": 3,
+  "post": "",
+  "head": "{}\n"
+ },
+ {
+  "url": "https://www.google-analytics.com/j/collect?v=1&_v=j102&a=609095138&t=pageview&_s=1&dl=https%3A%2F%2Felevategreece.gov.gr%2Fthe-startup-database%2F&ul=en-us&dt=The%20Startup%20Database%20-%20Elevate%20Greece&sr=1280x720&vp=1280x720&_u=IEBAAEABAAAAACAAI~&jid=831961083&gjid=931215898&cid=164456265.1796430820&tid=UA-164790695-1&_gid=2109396260.1796430820&_r=1&_slc=1&z=1762507216",
+  "method": "POST",
+  "status": 200,
+  "type": "text/plain",
+  "size": 15,
+  "post": "",
+  "head": "2,cG-C9LC3LG9KJ"
+ },
+ {
+  "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-C9LC3LG9KJ&gtm=45je6c21v9111295838za20gxf1&_p=1796430819933&gcd=13l3l3l3l2l1&npa=0&dma=0&_eu=EBAI&cid=164456265.1796430820&frm=0&ir=1&ngs=1&pscdl=noapi&rcb=15&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Windows&uapv=&uaw=0&ul=en-us&_s=1&tag_exp=115616985~115938465~115938469~120213116~120385423~124324574~124324582~124706730~124706738&dl=https%3A%2F%2Felevategreece.gov.gr%2Fthe-startup-database%2F&dt=The%20Startup%20Database%20-%20Elevate%20Greece&sid=1796430820&sct=1&seg=0&en=page_view&_fv=1&_ss=1&_ee=1&gap.plf=5&tfd=3304",
+  "method": "POST",
+  "status": 204,
+  "type": "text/plain",
+  "size": 0,
+  "post": "",
+  "head": ""
+ },
+ {
+  "url": "https://elevategreece.gov.gr/wp-admin/admin-ajax.php",
+  "method": "POST",
+  "status": 200,
+  "type": "application/json; charset=UTF-8",
+  "size": 2161407,
+  "post": "action=lvt-fetch-startups-data&security=7722d5ac4c",
+  "head": "{\"success\":true,\"data\":{\"startups\":[{\"startup\":\"<div class=\\\"cut-text\\\"><img class=\\\"lvtst-startup-logo\\\" src=\\\"https:\\/\\/registry.elevategreece.gov.gr\\/uploads\\/2023\\/04\\/1680874665-Color%20logo%20with%20background.png\\\"\\/><a href=\\\"https:\\/\\/registry.elevategreece.gov.gr\\/company\\/extratech-analytical-solutions-s-m-p-c-%ce%b5%ce%bb%ce%b5%cf%85%ce%b8%ce%b5%cf%81%ce%b9%ce%b1-%cf%88%cf%85%ce%bb%ce%bb%ce%b1%ce%ba%ce%b7-%ce%bc%ce%bf%ce%bd%ce%bf%cf%80%cf%81%ce%bf%cf%83%cf%89%cf%80\\\" target=\\\"_blank\\\" rel=\\\"norefferer noopener\\\">EXTRATECH ANALYTICAL SOLUTIONS S.M.P.C. - \\u0395\\u039b\\u0395\\u03a5\\u0398\\u0395\\u03a1\\u0399\\u0391 \\u03a8\\u03a5\\u039b\\u039b\\u0391\\u039a\\u0397 \\u039c\\u039f\\u039d\\u039f\\u03a0\\u03a1\\u039f\\u03a3\\u03a9\\u03a0\\u0397 \\u0399\\u039a\\u0395<\\/a><\\/div>\",\"industries\":\"<div class=\\\"cut-text\\\">Environment &amp; Energy (GreenTech, CleanTech)<\\/div>\",\"technologies\":\"<div class=\\\"cut-text\\\">Cleantech, Other<\\/div>\",\"employee_count\":\"2\",\"total_funding\":\"-\",\"total_funding_numb\":null,\"guid\":\"https:\\/\\/registry.elevategreece.gov.gr\\/company\\/extratech-analytical-solutions-s-m-p-c-%ce%b5%ce%bb%ce%b5%cf%85%ce%b8%ce%b5%cf%81%ce%b9%ce%b1-%cf%88%cf%85%ce%bb%ce%bb%ce%b1%ce%ba%ce%b7-%ce%bc%ce%bf%ce%bd%ce%bf%cf%80%cf%81%ce%bf%cf%83%cf%89%cf%80\",\"website\":\"<a class=\\\"lvtst-webicon\\\" href=\\\"https:\\/\\/extratech.gr\\\" target=\\\"_blank\\\" rel=\\\"norefferer noopener\\\"><img src=\\\"https:\\/\\/elevategreece.gov.gr\\/wp-content\\/themes\\/pxaas-child\\/elementor\\/assets\\/img\\/url.svg\\\" width=\\\"20\\\" alt=\\\"Lau"
+ }
+]
