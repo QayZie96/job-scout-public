@@ -1,0 +1,29 @@
+sample keys: {"title": "Workable", "totalSize": 9020, "nextPageToken": "eyJzZWFyY2hBdCI6IjIwMjYtMTItMDVUMDA6NTk6NTkuOTk5WiIsIm9mZnNldCI6WzAuOTk5OTc1MjYsMCwxNzk2NDAwMDIzMjM0LCI1MWFhYjU4My01MjdiLTQ2ZDMtOTcxOS1lM2QzYzlkZDJhMjYiXX0=", "jobs": null, "autoAppliedFilters": {}}
+sample job company: {"id": "3272bea1-6fd0-4c4b-b553-f53a2dc858df", "title": "Marcura", "website": "https://marcura.com/", "image": "https://workablehr.s3.amazonaws.com/uploads/account/logo/703391/logo", "description": "<p><br />Marcura supports one third of seaborne commodities trade. Our software and specialists give maritime professionals the freedom to focus, the control to act with certainty, and the confidence t
+sample job location: {"city": "Athens", "subregion": "Attica", "countryName": "Greece"} url https://jobs.workable.com/view/b3huDoAEBppRH5c5zVzMAK/senior-full-stack-engineer-(backend-%26-data-focus)-in-athens-at-marcura
+after Greece: 454 companies, 4656 jobs, 520 calls
+after Athens, Greece: 454 companies, 4656 jobs, 520 calls
+after Thessaloniki, Greece: 454 companies, 4656 jobs, 520 calls
+after Heraklion, Greece: 454 companies, 4656 jobs, 520 calls
+after Patras, Greece: 454 companies, 4656 jobs, 520 calls
+cc apply.workable.com/*: HTTP 504, first lines: ['<html>', '<head><title>504 Gateway Time-out</title></head>', '<body>']
+cc apply.workable.com/*: {'index_pages': 8, 'pages_read': 8, 'urls': 0, 'boards': 0, 'secs_per_page': 2}
+cc job-boards.greenhouse.io/*: pages error Expecting value: line 1 column 1 (char 0)
+cc boards.greenhouse.io/*: pages error Expecting value: line 1 column 1 (char 0)
+cc jobs.lever.co/*: pages error Expecting value: line 1 column 1 (char 0)
+cc jobs.ashbyhq.com/*: pages error Expecting value: line 1 column 1 (char 0)
+cc jobs.smartrecruiters.com/*: pages error Expecting value: line 1 column 1 (char 0)
+cc *.teamtailor.com: pages error Expecting value: line 1 column 1 (char 0)
+cc *.jobs.personio.de: pages error Expecting value: line 1 column 1 (char 0)
+cc *.recruitee.com: pages error HTTPSConnectionPool(host='index.commoncrawl.org', port=443): Read timed out. (read timeout=120)
+# Test 2 results
+
+Workable search for Greece: 454 companies with 4656 jobs in Greece, 429 not obviously in the current list (520 search calls).
+
+Companies by number of jobs in Greece: 1: 116, 2-4: 131, 5-19: 146, 20+: 61
+
+## Common Crawl probe (latest crawl, 3 minutes per system)
+
+| Pattern | Index pages | Pages read | URLs | Boards | Seconds per page |
+| --- | --- | --- | --- | --- | --- |
+| Workable apply.workable.com/* | 8 | 8 | 0 | 0 | 2 |
