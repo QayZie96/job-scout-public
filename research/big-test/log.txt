@@ -1,0 +1,13 @@
+AmCham: 159 pages, members from page 140
+AmCham: 2 websites
+126 candidates, 80 new
+checked 40/80
+checked 80/80
+# Big-employer test
+
+- Candidates: Counter({'Seed list': 124, 'AmCham': 2}); new (not in the 463): 80; checked: 80
+- With a readable feed: **18** ({'SuccessFactors': 4, 'Workable': 6, 'SmartRecruiters': 2, 'Teamtailor': 2, 'Greenhouse': 1, 'Recruitee': 1, 'Personio': 2})
+- With jobs in Greece: **7** companies, 212 jobs ({'SuccessFactors': 3, 'Workable': 4})
+- By source, with jobs in Greece: {'Seed list': 7}
+- Took 17.3 minutes
+

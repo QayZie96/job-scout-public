@@ -1,0 +1,81 @@
+source,name,website,ats,board,status,jobs,greece
+Seed list,GEK Terna,gekterna.com,Workable,gek-terna,OK (matched by company name),114,111
+Seed list,Plaisio,plaisio.gr,Workable,plaisio-careers,OK (found on careers page),37,37
+Seed list,Demo Pharmaceutical,demo.gr,Workable,demo-s-dot-a,OK (found on careers page),31,26
+Seed list,Alpha Bank,alpha.gr,SuccessFactors,careers.alpha.gr,OK (found on careers page),27,17
+Seed list,Fraport Greece,fraport-greece.com,Workable,fraport-greece,OK (matched by company name),14,14
+Seed list,Kuehne+Nagel,kuehne-nagel.com,SuccessFactors,careers.kuehne-nagel.com,OK (found on careers page),107,5
+Seed list,Boehringer Ingelheim,boehringer-ingelheim.com,SuccessFactors,jobs.boehringer-ingelheim.com,OK (found on careers page),114,2
+AmCham,MANAGEMENT SOLUTIONS S.A,sikalidis.com,,,No feed found,0,0
+AmCham,ACTIVE CARS S.A,figame.com,,,No feed found,0,0
+Seed list,Pfizer,pfizer.com,,,No feed found,0,0
+Seed list,OTE Group (Cosmote),cosmote.gr,,,No feed found,0,0
+Seed list,Vodafone Greece,vodafone.gr,,,No feed found,0,0
+Seed list,Piraeus Bank,piraeusbank.gr,Workable,piraeus-bank,OK (matched by company name) (read failed: HTTPError),4,0
+Seed list,Jumbo,e-jumbo.gr,,,No feed found,0,0
+Seed list,AB Vassilopoulos,ab.gr,,,No feed found,0,0
+Seed list,Masoutis,masoutis.gr,,,No feed found,0,0
+Seed list,Kritikos,kritikos-easy.gr,,,No feed found,0,0
+Seed list,My Market,mymarket.gr,,,No feed found,0,0
+Seed list,KPMG Greece,kpmg.com,,,No feed found,0,0
+Seed list,Deloitte Greece,deloitte.com,SmartRecruiters,Deloitte6,OK (found on careers page),279,0
+Seed list,Accenture,accenture.com,Workday,accenture.wd103.myworkdayjobs.com/AccentureCareers,Feed error (HTTPError 429),0,0
+Seed list,IBM,ibm.com,,,No feed found,0,0
+Seed list,Microsoft,microsoft.com,,,No feed found,0,0
+Seed list,Cisco,cisco.com,,,No feed found,0,0
+Seed list,JPMorgan Chase,jpmorganchase.com,,,No feed found,0,0
+Seed list,GSK,gsk.com,,,No feed found,0,0
+Seed list,AstraZeneca,astrazeneca.com,,,No feed found,0,0
+Seed list,Bayer,bayer.com,Teamtailor,nordiccareers.bayer.com,OK (no open jobs right now),0,0
+Seed list,Roche,roche.com,,,No feed found,0,0
+Seed list,Johnson & Johnson,jnj.com,Workday,jj.wd5.myworkdayjobs.com/JJ,Feed error (HTTPError 429),0,0
+Seed list,Abbvie,abbvie.com,SmartRecruiters,abbvie,OK (matched by company name),500,0
+Seed list,Athenian Brewery (Heineken),heineken.com,,,No feed found,0,0
+Seed list,Diageo,diageo.com,Workday,diageo.wd3.myworkdayjobs.com/en-US/Diageo_Careers,Feed error (HTTPError 429),0,0
+Seed list,Allwyn Hellas (OPAP),allwyn.gr,,,No feed found,0,0
+Seed list,PPC (Public Power Corporation),ppcgroup.com,,,No feed found,0,0
+Seed list,Aktor,aktor.gr,,,No feed found,0,0
+Seed list,Entersoft,entersoft.gr,,,No feed found,0,0
+Seed list,Epsilon Net,epsilonnet.gr,,,No feed found,0,0
+Seed list,Viva Wallet,vivawallet.com,,,No feed found,0,0
+Seed list,Elpen,elpen.gr,,,No feed found,0,0
+Seed list,Vianex,vianex.gr,Workable,vianex,OK (no open jobs right now),0,0
+Seed list,Public,public.gr,Greenhouse,public,OK (matched by company name),7,0
+Seed list,Hellenic Telecommunications,ote.gr,,,No feed found,0,0
+Seed list,Siemens,siemens.com,,,No feed found,0,0
+Seed list,Schneider Electric,se.com,,,No feed found,0,0
+Seed list,ABB,abb.com,,,No feed found,0,0
+Seed list,Henkel,henkel.com,,,No feed found,0,0
+Seed list,Beiersdorf,beiersdorf.com,,,No feed found,0,0
+Seed list,Kraft Heinz,kraftheinzcompany.com,,,No feed found,0,0
+Seed list,Carlsberg (Mythos),carlsberggroup.com,SuccessFactors,careers.carlsberg.com,OK (found on careers page),55,0
+Seed list,Danone,danone.com,,,No feed found,0,0
+Seed list,Barilla,barilla.com,,,No feed found,0,0
+Seed list,DHL,dhl.com,,,No feed found,0,0
+Seed list,Maersk,maersk.com,Teamtailor,maersk,OK (matched by company name),10,0
+Seed list,Teleperformance Greece,teleperformance.com,Recruitee,teleperformance,OK (matched by company name),20,0
+Seed list,Citi,citigroup.com,Workday,citi.wd5.myworkdayjobs.com/en-US/2,Feed error (HTTPError 429),0,0
+Seed list,HSBC,hsbc.com,,,No feed found,0,0
+Seed list,Booking Holdings,bookingholdings.com,,,No feed found,0,0
+Seed list,Amazon Web Services,amazon.jobs,Personio,amazon.jobs.personio.de,OK (matched by company name),3,0
+Seed list,Google,careers.google.com,,,No feed found,0,0
+Seed list,Meta,metacareers.com,,,No feed found,0,0
+Seed list,Hewlett Packard Enterprise,hpe.com,Personio,hpe.jobs.personio.de,OK (matched by company name),2,0
+Seed list,Dell Technologies,dell.com,,,No feed found,0,0
+Seed list,Mytilineos,mytilineos.com,,,No feed found,0,0
+Seed list,Hellenic Cables (Cenergy),cenergyholdings.com,,,No feed found,0,0
+Seed list,ElvalHalcor,elvalhalcor.com,,,No feed found,0,0
+Seed list,Viohalco,viohalco.com,,,No feed found,0,0
+Seed list,Thrace Group,thracegroup.com,,,No feed found,0,0
+Seed list,Ideal Holdings,idealholdings.gr,,,No feed found,0,0
+Seed list,Attica Group,attica-group.com,,,No feed found,0,0
+Seed list,Minoan Lines,minoan.gr,,,No feed found,0,0
+Seed list,Hellenic Seaways,hellenicseaways.gr,,,No feed found,0,0
+Seed list,Danaos,danaos.com,,,No feed found,0,0
+Seed list,Star Bulk,starbulk.com,,,No feed found,0,0
+Seed list,Costamare,costamare.com,,,No feed found,0,0
+Seed list,Navios,navios.com,,,No feed found,0,0
+Seed list,Eurobank Ergasias Services,eurobankholdings.gr,,,No feed found,0,0
+Seed list,Ethniki Insurance,ethniki-asfalistiki.gr,,,No feed found,0,0
+Seed list,Allianz Hellas,allianz.gr,,,No feed found,0,0
+Seed list,NN Hellas,nnhellas.gr,,,No feed found,0,0
