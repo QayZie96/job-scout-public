@@ -1,0 +1,10 @@
+9935 boards in the directory: {'ashby': 2856, 'greenhouse': 4966, 'lever': 2113}
+# Board scan results
+
+- Boards in the directory: 9935 ({'ashby': 2856, 'greenhouse': 4966, 'lever': 2113})
+- Read: 9623, failed: 312
+- With jobs in Greece: **47** boards, 238 jobs
+- Not in the current list: **45**, 205 jobs in Greece
+- By system: {'ashby': 24, 'lever': 17, 'greenhouse': 6}
+- Took 4.2 minutes
+

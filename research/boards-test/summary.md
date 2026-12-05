@@ -1,0 +1,58 @@
+# Board scan results
+
+- Boards in the directory: 9935 ({'ashby': 2856, 'greenhouse': 4966, 'lever': 2113})
+- Read: 9623, failed: 312
+- With jobs in Greece: **47** boards, 238 jobs
+- Not in the current list: **45**, 205 jobs in Greece
+- By system: {'ashby': 24, 'lever': 17, 'greenhouse': 6}
+- Took 4.2 minutes
+
+## Companies with jobs in Greece
+
+- n8n (ashby/n8n): 31 in Greece, yes in list. Berlin, Germany, Bosnia, Norway, Estonia, Latvia, Slovenia, Netherlands, Hungary, Kosovo, Portugal, Poland, Serbia, Germany, Austria, Finland, Lithuan
+- Jobgether (lever/jobgether): 26 in Greece, no in list. Greece, Greece
+- Kpler (lever/kpler): 18 in Greece, no in list. Athens, Athens; Greece, Greece; Greece, Greece, Hungary, Cyprus; Paris, Paris, Athens, Singapore, Brussels; Singapore, Singapore, Paris, Athens; Unite
+- Pragmatike (ashby/pragmatike): 17 in Greece, no in list. Albania, Czech Republic, Spain , Hungary, Ukraine, Greece, Bosnia & Herzegovina, Croatia, Serbia, Moldova, Armenia, Portugal, Italy, Malta, Türkiye, R
+- TSMG (lever/tsmg): 17 in Greece, no in list. Athens, Athens; Heraklion, Crete, Heraklion, Crete; Ioannina, Ioannina; Patras, Patras; Remote in Greece, Remote in Greece; Thessaloniki, Thessaloniki
+- Welo Global (lever/weloglobal): 13 in Greece, no in list. Barcelona, Spain, Barcelona, Spain, Athens, Greece, Romania, Germany, France, United Kingdom, Ireland, Italy; Barcelona, Spain, Barcelona, Spain, Roma
+- ICEYE (ashby/iceye): 12 in Greece, no in list. Athens; Espoo, Amsterdam, Lisbon, Valencia, UK, Berlin, Athens, Warsaw; Espoo, Valencia, Athens, Munich, Warsaw
+- The Flex (ashby/the-flex): 12 in Greece, no in list. London, Czech Republic, Italy, Belfast, Liechtenstein, Oran, Tunis, Bali, San Marino, Algiers, Mauritius, Norway, Albania, Portugal, Kazakhstan, Niame
+- Ruby Labs (ashby/ruby-labs): 11 in Greece, no in list. European Union, Moldova, Albania, Malta, Croatia, Czech Republic, Slovenia, Spain, Hungary, Montenegro, Estonia, Cyprus, Greece, Bosnia, Georgia; Euro
+- Foxelli Group (ashby/foxelligroup): 6 in Greece, no in list. Lithuania, Bosnia & Herzogovina, Estonia, North Macedonia, Belgium , Andorra, Slovenia, Malta, Italy , Montenegro, France , Italy , Estonia, Latvia, A
+- Paradox (ashby/paradox): 6 in Greece, no in list. Office Dubai, Office Lisbon, Dublin Remote, Palma Remote, Remote Dubai, Remote Latvia, Sofia Remote, Remote Lithuania, Remote Portugal, Remote Turin, 
+- Betsson Group (greenhouse/betsson): 6 in Greece, no in list. Athens
+- Cast AI (greenhouse/castaigroupinc): 5 in Greece, no in list. Bulgaria; Croatia; Cyprus; Estonia; Finland; Greece; Hungary; Ireland; Latvia; Lithuania; Malta; Moldova; Montenegro; North Macedonia; Poland; Romania
+- TowardJobs (lever/usasurveyjob): 5 in Greece, no in list. Athens, Athens; Athens, Georgia, Athens, Georgia; Patras, Patras; Piraeus, Piraeus; Thessaloniki, Thessaloniki
+- Block Labs (ashby/block-labs): 4 in Greece, no in list. Portugal, Albania, Georgia, Greece, Bulgaria, Kosovo, Bosnia and Herzegovina, Armenia, Italy, Spain, Malta, Romania, Ireland, Croatia, Serbia, Montene
+- EverAI (ashby/everai): 4 in Greece, no in list. Greece
+- AO Garcia Agency (lever/aogarciaagency): 4 in Greece, no in list. Athens-Clarke County Unified Government, Georgia, Athens-Clarke County Unified Government, Georgia
+- Keyrock (ashby/keyrock): 3 in Greece, no in list. Brussels, Rome, Barcelona, Zug, Porto, Cape Town, Istanbul, Eindhoven, Geneva, Milan, Amsterdam, Manama, Madrid, London, Dubai, Berlin, Antwerp, Copen
+- Legion Health (ashby/legionhealth): 3 in Greece, no in list. Remote, Roswell, Georgia, Warner Robins, Georgia, Macon, Georgia, Athens, Georgia, Sandy Springs, Georgia, South Fulton, Georgia, Columbus, Georgia, A
+- 3Y Health (ashby/3y-health): 2 in Greece, no in list. Remote - Athens
+- Axelera AI (ashby/axelera): 2 in Greece, no in list. Hybrid/Remote - Europe (incl. UK), Estonia (remote), Switzerland (remote), Bulgaria (remote), Serbia (remote), Luxembourg (remote), France (remote), P
+- Causaly (ashby/causaly): 2 in Greece, yes in list. Athens
+- LILT (Production) (ashby/lilt-production): 2 in Greece, no in list. Greece (Remote)
+- OKTOBER (ashby/oktoberagency): 2 in Greece, no in list. Amsterdam, Belgium, Netherlands, UK, Spain, Georgia, Greece, Brazil, Bosnia, Poland, Portugal; Amsterdam, Indonesia, Serbia, Netherlands, Romania, Ukr
+- Belkins (lever/belkins): 2 in Greece, no in list. Macedonia, Macedonia, Georgia, Moldova, Romania, Greece, Croatia, Kosovo, Serbia; Remote, EMEA, Remote, EMEA, Czech Republic, Georgia, Kyiv, Moldova, 
+- Yassir (lever/Yassir): 2 in Greece, no in list. Cairo, Egypt, Cairo, Egypt, Alexandria, Egypt, Nairobi, Kenya, Belgium, Belgrade, Bucharest, Cape Town, South Africa, Croatia, Greece, India, Dublin, 
+- Delian Alliance Industries (ashby/delian): 1 in Greece, no in list. Athens
+- Docebo (ashby/docebo): 1 in Greece, no in list. Atlanta, Georgia, Athens, Georgia
+- Goodstack (ashby/goodstack): 1 in Greece, no in list. 🌎 Global, 🇮🇹 Italy, 🇬🇷 Greece, 🇬🇧 London, 🇪🇸 Spain, 🇳🇬 Nigeria, 🇵🇭 Philippines, 🇺🇬 Uganda, 🇮🇳 India
+- Mysten Labs (ashby/mystenlabs): 1 in Greece, no in list. Athens Office
+- Nabu Casa (ashby/nabucasa): 1 in Greece, no in list. Europe - Anywhere, Greece, Czech Republic, Latvia, Bulgaria, Lithuania, Romania, Portugal, Spain
+- Percona (ashby/percona): 1 in Greece, no in list. EMEA, Chicago, New York, AMER / Montana, Phoenix, AZ, Bucharest, Connecticut, Bulgaria, Zagreb, New Jersey, Warsaw, Boston, MA, Ahmedabad, Toronto, At
+- Tandem Health (ashby/tandem-health): 1 in Greece, no in list. Greece
+- XBOW (ashby/xbowcareers): 1 in Greece, no in list. Austria (Remote), Greece (Remote), United Kingdom (Remote), Switzerland (Remote), US East Coast, Malta (Remote), Brazil (Remote), Spain (Remote), Denm
+- Apex Companies (greenhouse/apexcompanies): 1 in Greece, no in list. Athens, PA
+- BAYADA Home Health Care (greenhouse/bayada): 1 in Greece, no in list. Athens, PA 18810 | 41.952109321 | -76.515498583
+- Clariness (greenhouse/clariness): 1 in Greece, no in list. Greece
+- Cloudbeds (greenhouse/cloudbeds): 1 in Greece, no in list. Belgium; Greece; Morocco; Portugal; South Africa; Switzerland
+- Ajax Systems (lever/ajax): 1 in Greece, no in list. Athens, Athens
+- Aleph (lever/aleph): 1 in Greece, no in list. Kifissia, Greece, Kifissia, Greece
+- cargo-partner (lever/cargo-partner): 1 in Greece, no in list. Piraeus, Greece, Piraeus, Greece
+- Lyra Health (lever/lyrahealth): 1 in Greece, no in list. Georgia, Georgia, Albany, Georgia, Athens, Georgia, Augusta, Georgia, Columbus, Georgia, Douglas, Georgia, Macon, Georgia, Statesboro, Georgia, Valdos
+- Mom's Meals (lever/momsmeals): 1 in Greece, no in list. Crete, IL, Crete, IL
+- Powered by Pioneer (lever/pioneer-services): 1 in Greece, no in list. London, London, Belgium (EU), Denmark (EU), EMEA, France (EU), Germany (EU), Global, Greece (EU), Italy (EU), Lisbon (EU), Spain
+- Unison Infrastructure (lever/unisoninfra): 1 in Greece, no in list. Athens, Athens
+- VGS (lever/verygoodsecurity): 1 in Greece, no in list. Greece, Greece
+- WatchGuard Technologies, Inc. (lever/watchguard): 1 in Greece, no in list. Greece, Greece
