@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "lists"))
 from scout.ats import fetch  # noqa: E402
 from scout.extract import country  # noqa: E402
 
-OUT = "research/workday-test"; os.makedirs(OUT, exist_ok=True)
+OUT = "research/workday-test3"; os.makedirs(OUT, exist_ok=True)
 BOARDS = [
  ("NRF (shipping finance, Athens)", "Workday", "nrf.wd3.myworkdayjobs.com/External"),
  ("Ticketmaster (Live Nation)", "Workday", "livenation.wd1.myworkdayjobs.com/TMExternalSite"),
@@ -25,7 +25,10 @@ BOARDS = [
 US = re.compile(r"\b(GA|Georgia|OH|Ohio|TX|Texas|TN|AL|PA)\b")
 def greek(loc): return bool(loc) and not US.search(loc) and "Greece" in country(loc)
 rows = []
-for name, ats, board in BOARDS:
+import time
+ONLY = {"TaskUs", "SAP", "EY", "Ticketmaster (Live Nation)", "Diageo", "Hewlett Packard Enterprise"}
+for name, ats, board in [b for b in BOARDS if b[0] in ONLY]:
+    time.sleep(30)  # Workday answered 429 when called back to back
     try:
         jobs = fetch(ats, board, name); err = ""
     except Exception as e:

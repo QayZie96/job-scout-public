@@ -24,7 +24,7 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add -f research/workday-test || true
+          git add -f research/workday-test3 || true
           git commit -m "Workday test results [skip ci]" || exit 0
           git pull --rebase || true
           git push
