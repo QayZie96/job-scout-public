@@ -1,0 +1,33 @@
+name: Company list test (one-off research)
+
+on:
+  push:
+    branches: ["claude/project-thread-pzqcdw"]
+    paths: ["research/lists/**", ".github/workflows/lists-test.yml"]
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sudo apt-get install -y poppler-utils
+      - run: pip install requests playwright && python -m playwright install --with-deps chromium
+      - run: python research/lists/lists_test.py
+        env:
+          DETECT_MIN: "60"
+      - name: Save results to this branch
+        if: always()
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -f research/lists-test || true
+          git commit -m "Company list test results [skip ci]" || exit 0
+          git pull --rebase || true
+          git push

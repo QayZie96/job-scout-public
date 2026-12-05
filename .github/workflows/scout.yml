@@ -16,7 +16,7 @@ on:
         type: boolean
         default: false
   push:
-    branches: ["claude/**", "!claude/project-thread-3rlqk0"]  # not the one-off research branch
+    branches: ["claude/**", "!claude/project-thread-3rlqk0", "!claude/project-thread-pzqcdw"]  # not the one-off research branch
 
 permissions:
   contents: read
