@@ -34,3 +34,4 @@ if code == 200:
 code, t = get("https://crt.sh/", params={"q": "%.recruitee.com", "output": "json"})
 log.append(f"crt.sh recruitee: {code}, names {len(set(re.findall(r'([a-z0-9-]+)\\.recruitee\\.com', t)))}")
 open(f"{OUT}/summary.md", "w").write("\n".join(log) + "\n"); print("\n".join(log))
+# rerun
