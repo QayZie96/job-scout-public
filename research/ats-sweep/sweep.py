@@ -13,13 +13,26 @@ T0 = time.time(); log = []
 def note(s):
     s = f"[{round((time.time()-T0)/60,1)}m] {s}"; print(s, flush=True); log.append(s)
 
-def cdx(url, match="domain", limit=150000):
+def cdx(url, match="domain", limit=None, max_pages=400):
+    """Every page of the index (the index is sorted, so one capped call only sees names A to C)."""
+    base = {"url": url, "matchType": match, "fl": "original"}
     try:
-        r = requests.get("http://web.archive.org/cdx/search/cdx", params={"url": url, "matchType": match, "fl": "original",
-                         "collapse": "urlkey", "limit": limit}, headers=UA, timeout=600)
-        return r.text.split("\n") if r.ok else []
+        n = int(requests.get("http://web.archive.org/cdx/search/cdx", params={**base, "showNumPages": "true"},
+                             headers=UA, timeout=120).text.strip() or 0)
     except Exception as e:
-        note(f"cdx {url}: {e}"); return []
+        note(f"cdx {url} pages: {e}"); n = 1
+    note(f"cdx {url}: {n} index pages")
+    lines = []
+    for page in range(min(n, max_pages)):
+        for attempt in range(3):
+            try:
+                r = requests.get("http://web.archive.org/cdx/search/cdx", params={**base, "page": page}, headers=UA, timeout=180)
+                if r.ok:
+                    lines += r.text.split("\n"); break
+            except Exception:
+                pass
+            time.sleep(5)
+    return lines
 
 def subdomains(lines, suffix):
     out = set()
@@ -50,13 +63,17 @@ ATS = {
     "SmartRecruiters": (lambda: firstpath(cdx("jobs.smartrecruiters.com/", "prefix"), "jobs.smartrecruiters.com"),
                         lambda s: f"https://api.smartrecruiters.com/v1/companies/{s}/postings?country=gr&limit=100"),
 }
-MAX = 5000
+MAX = 20000
 found = []
+STATUS = {}
 
 def check(args):
     ats, slug, url = args
     try:
         r = requests.get(url, headers=UA, timeout=20)
+        STATUS[(ats, r.status_code)] = STATUS.get((ats, r.status_code), 0) + 1
+        if r.status_code == 429:
+            time.sleep(10); r = requests.get(url, headers=UA, timeout=20)
         if r.status_code != 200:
             return None
         if ats == "SmartRecruiters":
@@ -70,17 +87,17 @@ def check(args):
 for ats, (boards, url) in ATS.items():
     slugs = sorted(boards())
     note(f"{ats}: {len(slugs)} boards in the index")
-    with ThreadPoolExecutor(16) as pool:
+    with ThreadPoolExecutor(12) as pool:
         hits = [h for h in pool.map(check, [(ats, s, url(s)) for s in slugs[:MAX]]) if h]
     found += hits
-    note(f"{ats}: {len(hits)} boards mention Greece/Athens")
+    note(f"{ats}: {len(hits)} boards mention Greece/Athens; HTTP codes {{k[1]: v for k, v in STATUS.items() if k[0] == ats}}")
     with open(f"{OUT}/found.csv", "w", newline="") as f:
         csv.writer(f).writerows([("ats", "board", "greek_mentions")] + sorted(found, key=lambda x: -x[2]))
-    if time.time() - T0 > 70 * 60:
+    if time.time() - T0 > 150 * 60:
         note("time limit"); break
 
 # SmartCV: which companies use it, and what a job page looks like
-lines = cdx("apply.smartcv.co/", "prefix", 50000)
+lines = cdx("smartcv.co", "domain", max_pages=50)
 paths = [urlparse(u if "://" in u else "http://" + u).path for u in lines]
 slugs = sorted({p.strip("/").split("/")[0] for p in paths if p.count("/") >= 2})
 jobs = [p for p in paths if "/job/" in p]
