@@ -1,0 +1,5 @@
+# Known-good matches for scripts/privacy_check.py (regular expressions on "path: text").
+# Public company pages saved during research (their own public web key, phone and email):
+^research/careers-test/nbg_experienced\.html.*: AIza
+^research/lists-test/elevate_page\.html
+^research/cc-test2/workable_greece_companies\.csv.*: info@gkliquid\.com$

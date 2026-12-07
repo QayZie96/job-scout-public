@@ -1,0 +1,31 @@
+name: Privacy check
+
+# Fails when personal data or a secret is about to become public: personal emails, phone
+# numbers, Google Sheet links, keys and tokens, CV files, and the private words list (names,
+# employers) kept in the PRIVATE_FILES secret. See scripts/privacy_check.py.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      history:
+        description: "Also check every old version of every file, on every branch"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: ${{ inputs.history && '0' || '1' }}
+      - name: Load the private words list
+        env:
+          PRIVATE_FILES: ${{ secrets.PRIVATE_FILES }}
+        run: scripts/private_files.sh unpack
+      - run: python3 scripts/privacy_check.py ${{ inputs.history && '--history' || '' }}
