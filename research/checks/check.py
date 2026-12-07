@@ -50,3 +50,17 @@ for path in sorted(glob.glob("research/checks/*.txt")):
     with open(f"{OUT}/{ats}_greek.csv", "w", newline="") as f:
         csv.writer(f).writerows([("ats", "board", "http", "greek_mentions")] + sorted(rows, key=lambda r: -int(r[3])))
     open(f"{OUT}/{ats}_summary.md", "w").write(f"{ats}: {len(rows)} of {len(done) + len(todo)} companies mention Greece; HTTP codes this run {codes}\n")
+
+# details for every hit: where the Greek mentions are, so real Greek jobs can be told from passing mentions
+for path in sorted(glob.glob(f"{OUT}/*_greek.csv")):
+    ats = os.path.basename(path).split("_")[0]
+    out = []
+    for row in list(csv.reader(open(path)))[1:]:
+        try:
+            text = requests.get(FEED[ats](row[1]), headers=UA, timeout=20).text
+        except Exception:
+            continue
+        snips = [re.sub(r"\s+", " ", text[max(0, m.start() - 80): m.end() + 40]) for m in GREEK.finditer(text)][:4]
+        out.append((row[1], row[3], " || ".join(re.sub(r"<[^>]+>", " ", s) for s in snips)))
+    with open(f"{OUT}/{ats}_details.csv", "w", newline="") as f:
+        csv.writer(f).writerows([("board", "mentions", "context")] + out)
