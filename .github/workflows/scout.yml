@@ -1,10 +1,7 @@
 name: Job Scout
 
+# Showcase copy: nothing runs on its own here; only by hand (Run workflow).
 on:
-  schedule:
-    # 04:37 UTC = 06:37 in Athens (winter) / 07:37 (summer), Monday to Friday.
-    # Not on the hour: GitHub delays or drops scheduled runs at :00 when busy.
-    - cron: "37 4 * * 1-5"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -15,8 +12,6 @@ on:
         description: "Ask the AI again about every job still New (one-off catch-up)"
         type: boolean
         default: false
-  push:
-    branches: ["claude/**"]
 
 permissions:
   contents: read

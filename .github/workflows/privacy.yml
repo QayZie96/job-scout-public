@@ -3,9 +3,8 @@ name: Privacy check
 # Fails when personal data or a secret is about to become public: personal emails, phone
 # numbers, Google Sheet links, keys and tokens, CV files, and the private words list (names,
 # employers) kept in the PRIVATE_FILES secret. See scripts/privacy_check.py.
+# Showcase copy: nothing runs on its own here; only by hand (Run workflow).
 on:
-  push:
-  pull_request:
   workflow_dispatch:
     inputs:
       history:
