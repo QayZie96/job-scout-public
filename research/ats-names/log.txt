@@ -37,3 +37,9 @@
 [315.1m] SmartCV page 4: refused (400), waiting 600s
 [325.2m] SmartCV: checked 149 of 149, 71 with Greek mentions in this batch
 [325.2m] done for now: 71 boards mention Greece; progress {"SmartCV": {"page": 4, "done": false, "fails": 34}, "Recruitee": {"page": 0, "done": false, "fails": 0}, "Teamtailor": {"page": 0, "done": false, "fails": 0}, "SmartRecruiters": {"page": 0, "done": false, "fails": 0}, "Personio": {"page": 0, "done": false, "fails": 0}, "BambooHR": {"page": 0, "done": false, "fails": 0}}
+[0.1m] SmartCV page 4: refused (400), waiting 600s
+[10.2m] SmartCV page 4: refused (400), waiting 600s
+[20.4m] SmartCV page 4: refused (400), waiting 600s
+[30.5m] SmartCV page 4: refused (503), waiting 600s
+[40.5m] SmartCV page 4: refused (400), waiting 600s
+[50.6m] SmartCV page 4: refused (400), waiting 600s
