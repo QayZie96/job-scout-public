@@ -2,9 +2,8 @@ name: Check companies
 
 # Works out which hiring system (ATS) each company in the "Scout Companies" tab uses.
 # New rows only, every Sunday night. Run by hand after adding companies to see them sooner.
+# Showcase copy: nothing runs on its own here; only by hand (Run workflow).
 on:
-  schedule:
-    - cron: "41 19 * * 0"
   workflow_dispatch:
     inputs:
       all:
