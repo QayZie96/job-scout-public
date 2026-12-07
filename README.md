@@ -125,3 +125,11 @@ tests/          pytest suite
 
 Python, gspread, requests, JobSpy, Google Gemini API, Google Apps Script, GitHub Actions.
 Written with AI coding assistants (Claude), reviewed and directed by me.
+
+## Privacy check
+
+`scripts/privacy_check.py` (workflow "Privacy check", on every push and pull request) fails when
+a personal email, phone number, Google Sheet link, key or token, or CV file appears. Run it with
+`--history` to check every old version too. Personal words to look for (names, employers) can be
+listed in `private/privacy_words.txt` (git ignores `private/`; in CI it comes from the optional
+secret `PRIVATE_FILES`, see `scripts/private_files.sh`). Known-good matches go in `.privacy-allow`.

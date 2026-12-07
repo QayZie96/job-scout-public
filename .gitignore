@@ -4,3 +4,5 @@ __pycache__/
 *.json
 .env
 !profiles/*/settings.json
+
+private/
