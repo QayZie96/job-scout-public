@@ -31,4 +31,4 @@ jobs:
           git config user.email "github-actions@users.noreply.github.com"
           git add -f research/checks-out || true
           git commit -m "Name check results [skip ci]" || exit 0
-          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done
+          for i in 1 2 3 4 5; do git pull --rebase -X theirs && git push && exit 0; sleep 10; done; exit 1

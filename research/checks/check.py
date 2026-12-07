@@ -49,4 +49,4 @@ for path in sorted(glob.glob("research/checks/*.txt")):
     rows = [r for r in csv.reader(open(done_file)) if r[3] not in ("0", "")]
     with open(f"{OUT}/{ats}_greek.csv", "w", newline="") as f:
         csv.writer(f).writerows([("ats", "board", "http", "greek_mentions")] + sorted(rows, key=lambda r: -int(r[3])))
-    open(f"{OUT}/summary.md", "a").write(f"{ats}: {len(rows)} of {len(done) + len(todo)} companies mention Greece; HTTP codes this run {codes}\n")
+    open(f"{OUT}/{ats}_summary.md", "w").write(f"{ats}: {len(rows)} of {len(done) + len(todo)} companies mention Greece; HTTP codes this run {codes}\n")
