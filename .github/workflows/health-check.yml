@@ -1,0 +1,22 @@
+name: Health employer boards check (research)
+on:
+  push:
+    branches: ["claude/project-thread-bp4jn4"]
+    paths: ["research/health/check.py"]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install requests
+      - run: python research/health/check.py
+      - if: always()
+        run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add -f research/health/out; git commit -m "Health check results [skip ci]" || exit 0
+          for i in 1 2 3; do git pull --rebase -X theirs && git push && exit 0; sleep 5; done
