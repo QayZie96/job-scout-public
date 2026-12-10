@@ -464,6 +464,7 @@ def ad_job(page, url, label, rule, company, today):
             return None  # the ad's own data says it has expired
         posted = re.search(_META.format("article:published_time"), page, re.I)
         titles = _titles(page)
+        label = " ".join(label.split())
         if label and not GENERIC_LABELS.match(label) and len(label) < 160:
             titles["link"] = label
         title = next(iter(titles.values()), "")
@@ -497,12 +498,14 @@ def read_pattern(site, page, page_url, rule, company, notes, today):
 
 def _pick_titles(jobs):
     """Titles taken from the ad pages: use the first source (h1, og:title, <title>, link text) that
-    differs between the ads. A site whose <h1> is "Job Opportunities" on every ad then uses another."""
+    tells the ads apart. A site whose <h1> is "Job Opportunities" on every ad then uses another;
+    a few ads with the same title ("Sales staff" in several shops) are fine."""
+    from collections import Counter
     plain = [j for j in jobs if "_titles" in j]
     if len(plain) > 1:
         for source in ("h1", "og", "title", "link"):
             values = [j["_titles"].get(source, "") for j in plain]
-            if all(values) and len(set(values)) == len(values):
+            if all(values) and Counter(values).most_common(1)[0][1] <= max(1, len(values) // 2):
                 for j, value in zip(plain, values):
                     j["title"] = value
                 break

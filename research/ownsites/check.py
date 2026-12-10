@@ -88,6 +88,19 @@ def main():
             writer.writerows([j["title"], j["location"], j["posted"], j["url"]] for j in moh)
     except Exception as exc:  # noqa: BLE001
         print("careers.moh.gr via SuccessFactors failed:", exc)
+    try:  # what the live site already knows about these companies
+        import requests
+        state = requests.get("https://job-scout-afk.pages.dev/data/state.json", timeout=60).json()
+        words = ("motor oil", "nrg", "jumbo", "katikies", "terna", "kleemann", "karelia", "elin", "hellenic train",
+                 "adacom", "jungheinrich", "diana", "piraeus port", "development bank", "euroins", "portes", "olp")
+        with open(os.path.join(HERE, "out", "live_state_matches.csv"), "w", newline="", encoding="utf-8") as handle:
+            writer = csv.writer(handle)
+            writer.writerow(["company", "website", "ats", "board", "status"])
+            for name, e in sorted(state.get("companies", {}).items()):
+                if any(w in name.lower() for w in words):
+                    writer.writerow([name, e.get("website"), e.get("ats"), e.get("board"), e.get("status")])
+    except Exception as exc:  # noqa: BLE001
+        print("live state failed:", exc)
     hits = [r for r, _d in results if r["jobs"]]
     print(f"{len(hits)} of {len(results)} sites gave jobs; {sum(r['jobs'] for r in hits)} jobs")
 
