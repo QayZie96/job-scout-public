@@ -49,6 +49,15 @@ def _greek_places(places):
     return [p for p in dict.fromkeys(str(p or "").strip() for p in places) if p and in_greece(p)]
 
 
+def _call(send, url, **kwargs):
+    """One request; a busy site ("429 too many requests", 503) gets two more tries, further apart."""
+    for wait in (8, 20, None):
+        response = send(url, timeout=TIMEOUT, **kwargs)
+        if response.status_code not in (429, 503) or wait is None:
+            return response
+        time.sleep(wait)
+
+
 def _slug(title):
     return re.sub(r"[^A-Za-z0-9]+", "-", str(title or "")).strip("-")[:80] or "job"
 
@@ -59,8 +68,9 @@ def _phenom(board, company):
     country, lang = country or "global", lang or "en"
     session = requests.Session()
     session.headers.update(BROWSER)
-    seed = session.get(f"https://{host}/{country}/{lang}/search-results", timeout=TIMEOUT)
+    seed = _call(session.get, f"https://{host}/{country}/{lang}/search-results")
     seed.raise_for_status()
+    host = urlparse(seed.url).hostname or host  # some sites move to a new address
     token = re.search(r'"csrfToken"\s*:\s*"([^"]+)"', seed.text)
     headers = {"Content-Type": "application/json", "Accept": "application/json",
                "Origin": f"https://{host}", "Referer": seed.url}
@@ -74,7 +84,7 @@ def _phenom(board, company):
                 "clearAll": False, "jdsource": "facets", "isSliderEnable": False, "pageId": "pageId",
                 "siteType": "external", "keywords": "", "global": True,
                 "selected_fields": {"country": GREECE_VALUES}, "locationData": {}}
-        response = session.post(f"https://{host}/widgets", data=json.dumps(body), headers=headers, timeout=TIMEOUT)
+        response = _call(session.post, f"https://{host}/widgets", data=json.dumps(body), headers=headers)
         response.raise_for_status()
         found = (response.json().get("refineSearch") or {})
         rows = (found.get("data") or {}).get("jobs") or []
@@ -109,8 +119,8 @@ def _eightfold(board, company):
     out, seen, start, api = [], set(), 0, "pcsx"
     while start < MAX_JOBS:
         if api == "pcsx":
-            response = session.get(f"https://{host}/api/pcsx/search", timeout=TIMEOUT,
-                                   params={"domain": domain, "query": "", "location": "Greece",
+            response = _call(session.get, f"https://{host}/api/pcsx/search",
+                             params={"domain": domain, "query": "", "location": "Greece",
                                            "start": start, "num": 10})
             if start == 0 and response.status_code in (403, 404):
                 api = "v2"  # an older Eightfold site
@@ -118,8 +128,8 @@ def _eightfold(board, company):
             response.raise_for_status()
             data = response.json().get("data") or {}
         else:
-            response = session.get(f"https://{host}/api/apply/v2/jobs", timeout=TIMEOUT,
-                                   params={"domain": domain, "location": "Greece", "start": start, "num": 10})
+            response = _call(session.get, f"https://{host}/api/apply/v2/jobs",
+                             params={"domain": domain, "location": "Greece", "start": start, "num": 10})
             response.raise_for_status()
             data = response.json()
         rows = data.get("positions") or []
@@ -161,7 +171,7 @@ def _talentbrew(board, company):
     host = f"https://{urlparse(base).hostname}"
     out, seen = [], set()
     for page in range(1, 21):
-        response = requests.get(base, params={"p": page} if page > 1 else None, headers=BROWSER, timeout=TIMEOUT)
+        response = _call(requests.get, base, params={"p": page} if page > 1 else None, headers=BROWSER)
         response.raise_for_status()
         total = re.search(r'data-total-results="(\d+)"', response.text)
         new = 0
