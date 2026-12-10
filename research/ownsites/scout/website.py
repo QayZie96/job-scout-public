@@ -383,7 +383,7 @@ _RULES = {}
 
 
 def site_rules(path=SITES_FILE):
-    """{careers address key: {"pattern", "keep", "place"}} from data/own_sites.csv."""
+    """{careers address key: {"pattern", "keep", "place", "title_pattern"}} from data/own_sites.csv."""
     if path not in _RULES:
         rules = {}
         if os.path.exists(path):
@@ -392,7 +392,8 @@ def site_rules(path=SITES_FILE):
                     if (row.get("careers_url") or "").strip() and (row.get("ad_pattern") or "").strip():
                         rules[_key(row["careers_url"].strip())] = {
                             "pattern": row["ad_pattern"].strip(), "keep": (row.get("keep_label") or "").strip(),
-                            "place": (row.get("place") or "").strip()}
+                            "place": (row.get("place") or "").strip(),
+                            "title_pattern": (row.get("title_pattern") or "").strip()}
         _RULES[path] = rules
     return _RULES[path]
 
@@ -467,6 +468,9 @@ def ad_job(page, url, label, rule, company, today):
         label = " ".join(label.split())
         if label and not GENERIC_LABELS.match(label) and len(label) < 160:
             titles["link"] = label
+        if rule.get("title_pattern"):  # only titles the site's pattern finds, e.g. "Τίτλος θέσης (.+?) Τμήμα"
+            found_titles = {k: re.search(rule["title_pattern"], v, re.I) for k, v in titles.items()}
+            titles = {k: m.group(1).strip() for k, m in found_titles.items() if m}
         title = next(iter(titles.values()), "")
         j = job(company, title, company, url, location=rule.get("place", ""),
                 description=_main_text(page), posted=posted.group(1)[:10] if posted else "")
