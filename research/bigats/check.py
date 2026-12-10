@@ -9,13 +9,13 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from scout import bigats  # noqa: E402
+from scout import ats, bigats  # noqa: E402
 
 
 def one(row):
     start, error, jobs = time.monotonic(), "", []
     try:
-        jobs = [j for j in bigats.FETCHERS[row["system"]](row["board"], row["company"]) if j]
+        jobs = [j for j in ats.FETCHERS[row["system"]](row["board"], row["company"]) if j]
     except Exception as exc:  # noqa: BLE001
         response = getattr(exc, "response", None)
         body = (getattr(response, "text", "") or "")[:200].replace("\n", " ")

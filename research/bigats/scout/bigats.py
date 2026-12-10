@@ -195,6 +195,188 @@ def _talentbrew(board, company):
 FETCHERS = {"Phenom": _phenom, "Eightfold": _eightfold, "TalentBrew": _talentbrew}
 
 
+# ------------------------------------------------------------------ smaller systems
+_TL_ITEM = re.compile(r'<a\b[^>]*href="([^"]+)"[^>]*data-job-id="(\d+)"[^>]*>(.*?)</a>', re.S | re.I)
+
+
+def _talentlyft(board, company):
+    """TalentLyft career sites (decathlongr.talentlyft.com): the site's own /JobList fragment, 12 a page.
+    It answers only inside a visit, so the home page is opened first for its cookies."""
+    host = board.strip("/")
+    session = requests.Session()
+    session.headers.update(BROWSER)
+    _call(session.get, f"https://{host}/").raise_for_status()
+    out, seen = [], set()
+    for page in range(1, 21):
+        response = _call(session.get, f"https://{host}/JobList", headers={"X-Requested-With": "XMLHttpRequest"},
+                         params={"layoutId": "Jobs-1", "websiteUrl": f"https://{host}", "themeId": 2,
+                                 "language": "en", "subdomain": host.split(".")[0], "page": page,
+                                 "pageSize": 12, "contains": ""})
+        response.raise_for_status()
+        new = 0
+        for url, key, inner in _TL_ITEM.findall(response.text):
+            if key in seen:
+                continue
+            seen.add(key)
+            new += 1
+            title = re.search(r"<h3[^>]*>(.*?)</h3>", inner, re.S)
+            place = re.search(r"<p[^>]*>(.*?)</p>", inner, re.S)
+            place = clean(unescape(place.group(1))) if place else ""
+            if place and not in_greece(place):
+                continue
+            out.append(job(company, clean(unescape(title.group(1) if title else inner)), company, url,
+                           location=place or "Greece", job_id=key))
+        if new < 12:
+            break
+    return out
+
+
+def _manatal(board, company):
+    """Manatal career pages (www.careers-page.com/<client>): a plain public list API."""
+    out, page = [], 1
+    while page <= 10:
+        response = _call(requests.get, f"https://www.careers-page.com/api/v1.0/c/{board}/jobs/",
+                         params={"page_size": 50, "page": page}, headers=BROWSER)
+        response.raise_for_status()
+        data = response.json()
+        for j in data.get("results") or []:
+            place = ", ".join(x for x in (j.get("city"), j.get("country")) if x)
+            if place and not in_greece(place):
+                continue
+            out.append(job(company, j.get("position_name"), company,
+                           f"https://www.careers-page.com/{board}/job/{j.get('hash')}",
+                           location=place or "Greece", description=j.get("description") or "", job_id=j.get("id")))
+        if not data.get("next"):
+            break
+        page += 1
+    return out
+
+
+_ICIMS_CARD = re.compile(r'<li class="iCIMS_JobCardItem">(.*?)</li>', re.S | re.I)
+
+
+def _icims(board, company):
+    """Classic iCIMS boards (careers-<x>.icims.com): the search list, read as the site's own iframe page."""
+    host = board.strip("/")
+    out, seen = [], set()
+    for page in range(0, 10):
+        response = _call(requests.get, f"https://{host}/jobs/search", headers=BROWSER,
+                         params={"ss": 1, "in_iframe": 1, "pr": page})
+        response.raise_for_status()
+        new = 0
+        for card in _ICIMS_CARD.findall(response.text):
+            link = re.search(r'href="(https?://[^"]*/jobs/(\d+)/[^"]*)"', card)
+            if not link or link.group(2) in seen:
+                continue
+            seen.add(link.group(2))
+            new += 1
+            title = re.search(r"<h3[^>]*>(.*?)</h3>", card, re.S)
+            title = clean(unescape(title.group(1))) if title else ""
+            place = re.search(r"Location</span>\s*</dt>\s*<dd[^>]*>\s*<span[^>]*>(.*?)</span>", card, re.S)
+            place = clean(unescape(place.group(1))) if place else ""
+            text = re.search(r'<div class="col-xs-12 description">(.*?)</div>', card, re.S)
+            if re.search(r"express (?:your )?interest|general application", title, re.I):
+                continue  # an open CV form, not a job
+            if place and not in_greece(place.replace("GR-", "Greece ")):
+                continue
+            out.append(job(company, title, company, link.group(1).split("?")[0],
+                           location=re.sub(r"^GR-", "", place) + (", Greece" if place.startswith("GR-") else ""),
+                           description=text.group(1) if text else "", job_id=link.group(2)))
+        if not new:
+            break
+    return out
+
+
+def _jibe(board, company):
+    """Jibe (iCIMS Talent Cloud) career sites such as www.pepsicojobs.com: /api/jobs?country=Greece."""
+    host = board.strip("/")
+    out, page, read = [], 1, 0
+    while page <= 10:
+        response = _call(requests.get, f"https://{host}/api/jobs", headers=BROWSER,
+                         params={"country": "Greece", "page": page, "limit": 100})
+        response.raise_for_status()
+        data = response.json()
+        rows = [r.get("data") or {} for r in data.get("jobs") or []]
+        for j in rows:
+            place = j.get("full_location") or ", ".join(x for x in (j.get("city"), j.get("country")) if x)
+            if str(j.get("country_code") or "").upper() != "GR" and not in_greece(place):
+                continue
+            out.append(job(company, j.get("title"), company,
+                           f"https://{host}/jobs/{j.get('slug') or j.get('req_id')}?lang={j.get('language') or 'en-us'}",
+                           location=place, description=j.get("description") or "",
+                           posted=j.get("posted_date") or "", job_id=j.get("req_id") or j.get("slug")))
+        read += len(rows)
+        if not rows or read >= int(data.get("totalCount") or 0):
+            break
+        page += 1
+    return out
+
+
+def _csod(board, company):
+    """Cornerstone (CSOD) career sites: <client>.csod.com/ux/ats/careersite/<id>/home?c=<client>.
+    The page carries a short-lived token for the site's job search API; the search's place
+    filter is ignored, so every page is read (a few hundred jobs) and Greek ones kept."""
+    client, _, site = board.strip("/").partition("/")
+    site = site or "1"
+    session = requests.Session()
+    session.headers.update(BROWSER)
+    seed = _call(session.get, f"https://{client}.csod.com/ux/ats/careersite/{site}/home", params={"c": client})
+    seed.raise_for_status()
+    token = re.search(r'"token"\s*:\s*"([^"]+)"', seed.text)
+    cloud = re.search(r'"cloud"\s*:\s*"([^"]+)"', seed.text)
+    if not token:
+        raise ValueError("no search token on the CSOD career page")
+    api = (cloud.group(1) if cloud else "https://uk.api.csod.com").rstrip("/")
+    api = api if api.startswith("http") else f"https://{api}"
+    out = []
+    for page in range(1, 41):
+        body = {"careerSiteId": int(site), "careerSitePageId": int(site), "pageNumber": page, "pageSize": 25,
+                "cultureId": 1, "cultureName": "en-US", "searchText": "", "locations": [], "categories": [],
+                "organizations": [], "postedDateFacet": [], "workplaceTypes": []}
+        response = _call(session.post, f"{api}/rec-job-search/external/jobs", data=json.dumps(body),
+                         headers={"Authorization": f"Bearer {token.group(1)}", "Content-Type": "application/json"})
+        response.raise_for_status()
+        data = response.json().get("data") or {}
+        rows = data.get("requisitions") or []
+        for j in rows:
+            places = [", ".join(x for x in (l.get("city"), l.get("country")) if x) for l in j.get("locations") or []]
+            if not any(str(l.get("country") or "").upper() == "GR" for l in j.get("locations") or []):
+                continue
+            key = j.get("requisitionId")
+            out.append(job(company, j.get("displayJobTitle"), company,
+                           f"https://{client}.csod.com/ux/ats/careersite/{site}/home/requisition/{key}?c={client}",
+                           location=(_greek_places(p.replace(", GR", ", Greece") for p in places) or ["Greece"])[0],
+                           job_id=key, description=j.get("externalDescription") or ""))
+        if not rows or page * 25 >= int(data.get("totalCount") or 0):
+            break
+    return out
+
+
+def _talentsoft(board, company):
+    """A company page with Talentsoft offers built in (<script id="offers-data">), e.g. toyota-forklifts.gr/kariera/."""
+    base = board if "//" in board else f"https://{board}"
+    response = _call(requests.get, base, headers=BROWSER)
+    response.raise_for_status()
+    found = re.search(r'<script[^>]*id="offers-data"[^>]*>(.*?)</script>', response.text, re.S)
+    if not found:
+        raise ValueError("no Talentsoft offers on the page")
+    data = json.loads(unescape(found.group(1)))
+    offers = data.get("offers") if isinstance(data, dict) else data
+    out = []
+    for o in offers or []:
+        link = o.get("url") or o.get("offerUrl") or o.get("link") or ""
+        link = link if link.startswith("http") else (f"https://{urlparse(base).hostname}{link}" if link else "")
+        out.append(job(company, o.get("title"), company, link or f"{base}#{o.get('offerReference')}",
+                       location=o.get("location") or o.get("locationLabel") or "Greece",
+                       description=" \n".join(str(o.get(k) or "") for k in ("description1Formatted", "description2Formatted")),
+                       job_id=o.get("offerReference") or link))
+    return out
+
+
+FETCHERS.update({"TalentLyft": _talentlyft, "Manatal": _manatal, "iCIMS": _icims, "Jibe": _jibe,
+                 "CSOD": _csod, "Talentsoft": _talentsoft})
+
+
 # ------------------------------------------------------------------ the company list
 def _key(address):
     address = str(address or "").strip().lower()
@@ -206,14 +388,15 @@ _BOARDS = None
 
 
 def boards():
-    """{careers address: (system, board)} from data/big_boards.csv."""
+    """{careers address: (system, board)} from data/big_boards.csv. The system may also be one of
+    scout/ats.py's own (a Teamtailor or Recruitee board on the company's own domain, say)."""
     global _BOARDS
     if _BOARDS is None:
         _BOARDS = {}
         if os.path.exists(BOARDS_FILE):
             with open(BOARDS_FILE, encoding="utf-8") as handle:
                 for row in csv.DictReader(handle):
-                    if row.get("careers_url") and row.get("system") in FETCHERS:
+                    if row.get("careers_url") and row.get("system") and row.get("board"):
                         _BOARDS[_key(row["careers_url"])] = (row["system"], row["board"].strip())
     return _BOARDS
 

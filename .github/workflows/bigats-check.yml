@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
-      - run: python research/bigats/check.py "Microsoft Greece" "Merck Greece"
+      - run: python research/bigats/check.py TalentLyft Manatal iCIMS Jibe CSOD Talentsoft Teamtailor Recruitee SmartRecruiters
       - run: |
           git config user.name "research-bot"
           git config user.email "bot@users.noreply.github.com"
