@@ -77,3 +77,4 @@ with open("research/import/out/result.csv", "w", newline="", encoding="utf-8") a
     for r, s in zip(rows, results): w.writerow({**r, **s})
 print(len(rows), "checked")
 # run
+# run2
