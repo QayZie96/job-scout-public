@@ -76,3 +76,4 @@ with open("research/import/out/result.csv", "w", newline="", encoding="utf-8") a
     w = csv.DictWriter(f, fieldnames=fn); w.writeheader()
     for r, s in zip(rows, results): w.writerow({**r, **s})
 print(len(rows), "checked")
+# run
