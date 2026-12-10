@@ -79,6 +79,15 @@ def main():
             for j in detail["jobs_full"]:
                 writer.writerow([detail["company"], j["title"], j["location"], j["posted"], len(j["description"]),
                                  j["description"][:160], j["url"]])
+    try:  # Motor Oil group's careers site looks like SAP SuccessFactors, which we can read already
+        moh = ats.fetch("SuccessFactors", "careers.moh.gr", "Motor Oil group")
+        print(f"careers.moh.gr via SuccessFactors: {len(moh)} jobs")
+        with open(os.path.join(HERE, "out", "moh_successfactors.csv"), "w", newline="", encoding="utf-8") as handle:
+            writer = csv.writer(handle)
+            writer.writerow(["title", "location", "posted", "url"])
+            writer.writerows([j["title"], j["location"], j["posted"], j["url"]] for j in moh)
+    except Exception as exc:  # noqa: BLE001
+        print("careers.moh.gr via SuccessFactors failed:", exc)
     hits = [r for r, _d in results if r["jobs"]]
     print(f"{len(hits)} of {len(results)} sites gave jobs; {sum(r['jobs'] for r in hits)} jobs")
 

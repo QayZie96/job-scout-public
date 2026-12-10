@@ -426,23 +426,28 @@ def pattern_links(page, page_url, rule):
     return out
 
 
-def _title_from(page):
-    for pattern in (r"<h1\b[^>]*>(.*?)</h1>", _META.format("og:title"), r"<title[^>]*>(.*?)</title>"):
+TITLE_SOURCES = (("h1", r"<h1\b[^>]*>(.*?)</h1>"), ("og", _META.format("og:title")),
+                 ("title", r"<title[^>]*>(.*?)</title>"))
+
+
+def _titles(page):
+    """{source: title} from an ad page's <h1>, og:title and <title> ("Driver | Acme" -> "Driver")."""
+    out = {}
+    for name, pattern in TITLE_SOURCES:
         found = re.search(pattern, page, re.S | re.I)
         text = clean(unescape(found.group(1))) if found else ""
-        if pattern.startswith("<h1"):
-            text = text if 3 < len(text) < 160 else ""
-        else:
-            text = re.split(r"\s+[|–—-]\s+", text)[0].strip()  # "Driver | Acme Careers" -> "Driver"
-        if len(text) > 3:
-            return text
-    return ""
+        if name != "h1":
+            text = re.split(r"\s+[|–—-]\s+", text)[0].strip()
+        if 3 < len(text) < 160:
+            out[name] = text
+    return out
 
 
 def _main_text(page):
     page = re.sub(r"<(script|style|noscript|nav|header|footer|form)\b[^>]*>.*?</\1>", " ", page, flags=re.S | re.I)
     found = re.search(r"<(main|article)\b[^>]*>(.*)</\1>", page, re.S | re.I)
-    return clean(found.group(2) if found else page)[:8000]
+    text = clean(found.group(2)) if found else ""
+    return (text if len(text) >= 300 else clean(page))[:8000]  # a thin <main> is not the ad
 
 
 def ad_job(page, url, label, rule, company, today):
@@ -458,9 +463,15 @@ def ad_job(page, url, label, rule, company, today):
         if found:
             return None  # the ad's own data says it has expired
         posted = re.search(_META.format("article:published_time"), page, re.I)
-        title = _title_from(page) or ("" if GENERIC_LABELS.match(label) else label)
-        return job(company, title, company, url, location=rule.get("place", ""),
-                   description=_main_text(page), posted=posted.group(1)[:10] if posted else "")
+        titles = _titles(page)
+        if label and not GENERIC_LABELS.match(label) and len(label) < 160:
+            titles["link"] = label
+        title = next(iter(titles.values()), "")
+        j = job(company, title, company, url, location=rule.get("place", ""),
+                description=_main_text(page), posted=posted.group(1)[:10] if posted else "")
+        if j:
+            j["_titles"] = titles
+        return j
     if label and not GENERIC_LABELS.match(label):
         return job(company, label, company, url, location=rule.get("place", ""))
     return None
@@ -481,7 +492,23 @@ def read_pattern(site, page, page_url, rule, company, notes, today):
         j = ad_job(ad, url, label, rule, company, today)
         if j:
             out.append(j)
-    return out
+    return _pick_titles(out)
+
+
+def _pick_titles(jobs):
+    """Titles taken from the ad pages: use the first source (h1, og:title, <title>, link text) that
+    differs between the ads. A site whose <h1> is "Job Opportunities" on every ad then uses another."""
+    plain = [j for j in jobs if "_titles" in j]
+    if len(plain) > 1:
+        for source in ("h1", "og", "title", "link"):
+            values = [j["_titles"].get(source, "") for j in plain]
+            if all(values) and len(set(values)) == len(values):
+                for j, value in zip(plain, values):
+                    j["title"] = value
+                break
+    for j in jobs:
+        j.pop("_titles", None)
+    return jobs
 
 
 def read(url, company, today="", budget=BUDGET, notes=None):
