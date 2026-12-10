@@ -12,7 +12,9 @@ at most MAX_ADS ads are opened per site, it gives up early when the first ads it
 JobPosting data, and each site has a time budget. Pages that list ads without JobPosting data
 need a small adapter of their own (not here).
 """
+import csv
 import json
+import os
 import re
 import threading
 import time
@@ -43,6 +45,7 @@ SKIP_LINKS = re.compile(
     r"\.(?:pdf|docx?|xlsx?|jpe?g|png|gif|svg|zip|mp4)(?:$|\?)|^mailto:|^tel:|^javascript:|"
     r"linkedin\.com|facebook\.com|twitter\.com|x\.com/|instagram\.com|youtube\.com|"
     r"/(?:login|signin|register|cart|privacy|cookie|terms)\b", re.I)
+SITES_FILE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "own_sites.csv")
 SITEMAP_HINT = re.compile(r"job|career|vacanc|position|opening|thes|aggel|ergasi", re.I)
 
 
@@ -287,16 +290,23 @@ def _same_site(a, b):
     return host_a == host_b or host_a.endswith("." + host_b) or host_b.endswith("." + host_a)
 
 
+def _base(page, page_url):
+    """The address relative links start from: the page's own <base href>, else the page."""
+    found = re.search(r'<base\b[^>]*href\s*=\s*["\']([^"\']+)', page or "", re.I)
+    return urljoin(page_url, unescape(found.group(1).strip())) if found else page_url
+
+
 def ad_links(page, page_url):
     """Links on a careers page that may be single ads: same site, deeper or ad-like words."""
+    start = _base(page, page_url)
     base = urlparse(page_url)
     base_path = base.path.rstrip("/")
     out = []
     for href, label in _HREF.findall(page or ""):
         href = unescape(href.strip())
-        if SKIP_LINKS.search(href):
+        if SKIP_LINKS.search(href) or "{{" in href:  # "{{" = a template filled in by JavaScript
             continue
-        url = urldefrag(urljoin(page_url, href))[0]
+        url = urldefrag(urljoin(start, href))[0]
         if not url.startswith("http") or not _same_site(url, page_url):
             continue
         path = urlparse(url).path.rstrip("/")
@@ -361,6 +371,119 @@ def _read_ads(site, urls, company, notes, today):
     return out
 
 
+# ------------------------------------------------------------------ link-pattern sites
+def _key(url):
+    """A careers address without scheme, "www." and end slash, to look a site up."""
+    parsed = urlparse(url if "//" in str(url) else f"https://{url}")
+    host = (parsed.hostname or "").removeprefix("www.")
+    return f"{host}{parsed.path.rstrip('/')}{'?' + parsed.query if parsed.query else ''}".lower()
+
+
+_RULES = {}
+
+
+def site_rules(path=SITES_FILE):
+    """{careers address key: {"pattern", "keep", "place"}} from data/own_sites.csv."""
+    if path not in _RULES:
+        rules = {}
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as handle:
+                for row in csv.DictReader(handle):
+                    if (row.get("careers_url") or "").strip() and (row.get("ad_pattern") or "").strip():
+                        rules[_key(row["careers_url"].strip())] = {
+                            "pattern": row["ad_pattern"].strip(), "keep": (row.get("keep_label") or "").strip(),
+                            "place": (row.get("place") or "").strip()}
+        _RULES[path] = rules
+    return _RULES[path]
+
+
+_QUOTED = re.compile(r'["\'](https?://[^"\'\s<>]{4,300}|/[^"\'\s<>]{2,300})["\']')
+_META = r'<meta[^>]+(?:property|name)=["\']{}["\'][^>]*content=["\']([^"\']*)'
+GENERIC_LABELS = re.compile(r"^(?:read more|more|learn more|apply|apply now|details|view|περισσότερα|"
+                            r"μάθε περισσότερα|διάβασε περισσότερα|δείτε περισσότερα|αίτηση)$", re.I)
+
+
+def pattern_links(page, page_url, rule):
+    """[(ad address, link text)] on a careers page whose address matches the site's pattern."""
+    start = _base(page, page_url)
+    labels = {}
+    for href, label in _HREF.findall(page or ""):
+        url = urldefrag(urljoin(start, unescape(href.strip())))[0]
+        text = clean(label)
+        if len(text) > len(labels.get(url, "")):
+            labels[url] = text
+        labels.setdefault(url, text)
+    urls = list(labels) + [urldefrag(urljoin(start, unescape(q)))[0] for q in _QUOTED.findall(page or "")]
+    pattern = re.compile(rule["pattern"], re.I)
+    keep = re.compile(rule["keep"], re.I) if rule.get("keep") else None
+    out = []
+    for url in dict.fromkeys(urls):
+        if "{{" in url or not pattern.search(url) or url.rstrip("/") == page_url.rstrip("/"):
+            continue
+        if keep and not keep.search(labels.get(url, "")):
+            continue
+        out.append((url, labels.get(url, "")))
+    return out
+
+
+def _title_from(page):
+    for pattern in (r"<h1\b[^>]*>(.*?)</h1>", _META.format("og:title"), r"<title[^>]*>(.*?)</title>"):
+        found = re.search(pattern, page, re.S | re.I)
+        text = clean(unescape(found.group(1))) if found else ""
+        if pattern.startswith("<h1"):
+            text = text if 3 < len(text) < 160 else ""
+        else:
+            text = re.split(r"\s+[|–—-]\s+", text)[0].strip()  # "Driver | Acme Careers" -> "Driver"
+        if len(text) > 3:
+            return text
+    return ""
+
+
+def _main_text(page):
+    page = re.sub(r"<(script|style|noscript|nav|header|footer|form)\b[^>]*>.*?</\1>", " ", page, flags=re.S | re.I)
+    found = re.search(r"<(main|article)\b[^>]*>(.*)</\1>", page, re.S | re.I)
+    return clean(found.group(2) if found else page)[:8000]
+
+
+def ad_job(page, url, label, rule, company, today):
+    """One ad from its own page (JobPosting data when there, else title and text), or from the link."""
+    if page:
+        found, _links = postings(page)
+        for posting in found:
+            if not _expired(posting, today):
+                j = to_job(posting, company, url)
+                if j and not j["location"] and rule.get("place"):
+                    j["location"] = rule["place"]
+                return j
+        if found:
+            return None  # the ad's own data says it has expired
+        posted = re.search(_META.format("article:published_time"), page, re.I)
+        title = _title_from(page) or ("" if GENERIC_LABELS.match(label) else label)
+        return job(company, title, company, url, location=rule.get("place", ""),
+                   description=_main_text(page), posted=posted.group(1)[:10] if posted else "")
+    if label and not GENERIC_LABELS.match(label):
+        return job(company, label, company, url, location=rule.get("place", ""))
+    return None
+
+
+def read_pattern(site, page, page_url, rule, company, notes, today):
+    out = []
+    links = pattern_links(page, page_url, rule)
+    notes["links"] = len(links)
+    for url, label in links[:MAX_ADS]:
+        ad = None
+        if site.time_left() > 0:
+            notes["opened"].append(url)
+            try:
+                ad = site.get(url)
+            except requests.RequestException:
+                ad = None
+        j = ad_job(ad, url, label, rule, company, today)
+        if j:
+            out.append(j)
+    return out
+
+
 def read(url, company, today="", budget=BUDGET, notes=None):
     """Open jobs on a company's own careers page `url`, from JobPosting data.
 
@@ -379,6 +502,12 @@ def read(url, company, today="", budget=BUDGET, notes=None):
         return []
     page_url = getattr(site, "final_url", url)
     notes["page"] = page
+    rule = site_rules().get(_key(url))
+    if rule:  # a site with a link pattern in data/own_sites.csv
+        jobs = read_pattern(site, page, page_url, rule, company, notes, today)
+        notes["step"] = "link pattern" if jobs else ""
+        notes["requests"] = site.requests
+        return [j for j in dict((j["url"], j) for j in jobs if j).values()]
     found, list_links = postings(page)
     jobs = [to_job(p, company, page_url) for p in found if not _expired(p, today)]
     notes["step"] = "careers page" if jobs else ""

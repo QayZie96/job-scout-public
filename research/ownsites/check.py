@@ -44,7 +44,7 @@ def one(row):
         "spa": int(bool(re.search(r'id=["\'](?:root|app|__next)["\']|ng-app|__NEXT_DATA__|data-reactroot', page)) and len(text) < 1500),
         "sample": " ; ".join(j["title"] + (f" [{j['location']}]" if j["location"] else "") for j in jobs[:4])[:300],
     }
-    detail = dict(out, titles=[(j["title"], j["location"], j["url"], j["posted"]) for j in jobs[:60]],
+    detail = dict(out, jobs_full=jobs, titles=[(j["title"], j["location"], j["url"], j["posted"]) for j in jobs[:60]],
                   links=links[:60], text=text[:4000])
     if page:  # hints for judging by hand what a custom adapter would need (no raw HTML: it can hold site keys)
         hints = sorted({h.split("?")[0] for h in re.findall(
@@ -58,18 +58,27 @@ def one(row):
 
 
 def main():
-    with open(os.path.join(HERE, "sites.csv"), encoding="utf-8") as handle:
+    name = sys.argv[1] if len(sys.argv) > 1 else "sites.csv"
+    prefix = name.replace("sites", "result").removesuffix(".csv")
+    with open(os.path.join(HERE, name), encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
     os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
     with ThreadPoolExecutor(max_workers=8) as pool:
         results = list(pool.map(one, rows))
-    with open(os.path.join(HERE, "out", "result.csv"), "w", newline="", encoding="utf-8") as handle:
+    with open(os.path.join(HERE, "out", f"{prefix}.csv"), "w", newline="", encoding="utf-8") as handle:
         writer = csv.DictWriter(handle, fieldnames=list(results[0][0]))
         writer.writeheader()
         writer.writerows(r for r, _d in results)
-    with open(os.path.join(HERE, "out", "details.jsonl"), "w", encoding="utf-8") as handle:
+    with open(os.path.join(HERE, "out", f"{prefix}_details.jsonl"), "w", encoding="utf-8") as handle:
         for _r, detail in results:
             handle.write(json.dumps(detail, ensure_ascii=False) + "\n")
+    with open(os.path.join(HERE, "out", f"{prefix}_jobs.csv"), "w", newline="", encoding="utf-8") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["company", "title", "location", "posted", "description_chars", "description_start", "url"])
+        for _r, detail in results:
+            for j in detail["jobs_full"]:
+                writer.writerow([detail["company"], j["title"], j["location"], j["posted"], len(j["description"]),
+                                 j["description"][:160], j["url"]])
     hits = [r for r, _d in results if r["jobs"]]
     print(f"{len(hits)} of {len(results)} sites gave jobs; {sum(r['jobs'] for r in hits)} jobs")
 
