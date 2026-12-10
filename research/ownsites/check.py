@@ -57,6 +57,36 @@ def one(row):
     return out, detail
 
 
+def probes():
+    """Where single ads live on sites whose job lists have no links (for the adapters' links)."""
+    import requests
+    found = {}
+    for page_url, words in (("https://careers.ab.gr/efkairies-karieras", r"it-security-specialist|/\d{3,5}/"),
+                            ("https://www.skyexpress.gr/en/company/careers", r"careers/|career/|job"),
+                            ("https://careers.praktiker.gr/", r"job|thesi|announce|aggel|details|id=")):
+        try:
+            r = requests.get(page_url, headers=website.BOT_UA, timeout=20)
+            page = website.decode(r.content, r.headers.get("content-type", ""))
+            hrefs = sorted(set(re.findall(r'(?:href|to|path|url)\s*[=:]\s*["\']([^"\'\s]{2,200})', page)))
+            found[page_url] = {"status": r.status_code, "kb": len(page) // 1024,
+                               "matches": [h for h in hrefs if re.search(words, h, re.I)][:60],
+                               "scripts": re.findall(r'<script[^>]+src=["\']([^"\'?]+)', page, re.I)[:20]}
+            for src in found[page_url]["scripts"][:8]:  # route patterns in the site's own scripts
+                if "/" in src and not re.search(r"google|gtm|facebook|cookie|jquery", src, re.I):
+                    js = requests.get(requests.compat.urljoin(page_url, src), headers=website.BOT_UA, timeout=20).text
+                    found[page_url].setdefault("routes", []).extend(sorted(set(re.findall(
+                        r'["\'`](/[a-z\-/]*(?:job|career|vacanc|thesi|announce|efkairi|aggel)[a-z\-/:${}.]*)["\'`]', js, re.I)))[:40])
+        except Exception as exc:  # noqa: BLE001
+            found[page_url] = {"error": str(exc)[:200]}
+    try:
+        crowe = ats.fetch("Workable", "sol-crowe", "Crowe Greece")
+        found["workable sol-crowe"] = [(j["title"], j["location"]) for j in crowe]
+    except Exception as exc:  # noqa: BLE001
+        found["workable sol-crowe"] = str(exc)[:200]
+    with open(os.path.join(HERE, "out", "probes.json"), "w", encoding="utf-8") as handle:
+        json.dump(found, handle, ensure_ascii=False, indent=1)
+
+
 def main():
     name = sys.argv[1] if len(sys.argv) > 1 else "sites.csv"
     prefix = name.replace("sites", "result").removesuffix(".csv")
@@ -101,6 +131,8 @@ def main():
                     writer.writerow([name, e.get("website"), e.get("ats"), e.get("board"), e.get("status")])
     except Exception as exc:  # noqa: BLE001
         print("live state failed:", exc)
+    if "adapters" in name:
+        probes()
     hits = [r for r, _d in results if r["jobs"]]
     print(f"{len(hits)} of {len(results)} sites gave jobs; {sum(r['jobs'] for r in hits)} jobs")
 

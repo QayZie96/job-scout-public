@@ -9,8 +9,9 @@ microdata). This reader finds those ads in three steps, stopping at the first th
 
 It is polite and capped: robots.txt is respected, requests to one site are spaced out,
 at most MAX_ADS ads are opened per site, it gives up early when the first ads it opens have no
-JobPosting data, and each site has a time budget. Pages that list ads without JobPosting data
-need a small adapter of their own (not here).
+JobPosting data, and each site has a time budget. Sites without JobPosting data get a
+per-site rule in data/own_sites.csv: a link pattern for their ad pages (read here), or the name of
+a small reader in scout/own_adapters.py (a JSON job list, or one page holding many ads).
 """
 import csv
 import json
@@ -90,7 +91,7 @@ class _Site:
     def allowed(self, url):
         return self.robots is None or self.robots.can_fetch(UA["User-Agent"], url)
 
-    def _raw(self, url):
+    def _raw(self, url, method="GET", body=None, headers=None):
         with self.lock:
             wait = self.last + GAP - time.monotonic()
             if wait > 0:
@@ -98,7 +99,8 @@ class _Site:
             self.last = time.monotonic()
         self.requests += 1
         timeout = max(3, min(TIMEOUT, self.time_left()))
-        response = requests.get(url, headers=BOT_UA, timeout=timeout, stream=True)
+        response = requests.request(method, url, headers={**BOT_UA, **(headers or {})}, timeout=timeout,
+                                    stream=True, data=None if body is None else json.dumps(body))
         if response.status_code == 404 or response.status_code >= 500:
             return None
         response.raise_for_status()
@@ -110,6 +112,15 @@ class _Site:
         if self.time_left() <= 0 or not self.allowed(url):
             return None
         return self._raw(url)
+
+    def get_json(self, url, body=None, headers=None):
+        """JSON from a site's own job list address: GET, or POST when `body` is given."""
+        if self.time_left() <= 0:
+            return None
+        text = self._raw(url, "GET" if body is None else "POST", body,
+                         {"Accept": "application/json", **({"Content-Type": "application/json"} if body is not None else {}),
+                          **(headers or {})})
+        return None if text is None else json.loads(text)
 
 
 # ------------------------------------------------------------------ JobPosting data
@@ -383,15 +394,18 @@ _RULES = {}
 
 
 def site_rules(path=SITES_FILE):
-    """{careers address key: {"pattern", "keep", "place", "title_pattern"}} from data/own_sites.csv."""
+    """{careers address key: {"url", "pattern", "adapter", "keep", "place", "title_pattern"}} from
+    data/own_sites.csv. A row names either a link pattern or one of scout/own_adapters.py's readers."""
     if path not in _RULES:
         rules = {}
         if os.path.exists(path):
             with open(path, encoding="utf-8") as handle:
                 for row in csv.DictReader(handle):
-                    if (row.get("careers_url") or "").strip() and (row.get("ad_pattern") or "").strip():
+                    pattern, adapter = (row.get("ad_pattern") or "").strip(), (row.get("adapter") or "").strip()
+                    if (row.get("careers_url") or "").strip() and (pattern or adapter):
                         rules[_key(row["careers_url"].strip())] = {
-                            "pattern": row["ad_pattern"].strip(), "keep": (row.get("keep_label") or "").strip(),
+                            "url": row["careers_url"].strip(), "pattern": pattern, "adapter": adapter,
+                            "keep": (row.get("keep_label") or "").strip(),
                             "place": (row.get("place") or "").strip(),
                             "title_pattern": (row.get("title_pattern") or "").strip()}
         _RULES[path] = rules
@@ -531,13 +545,19 @@ def read(url, company, today="", budget=BUDGET, notes=None):
     if not site.allowed(url):
         notes["status"] = "robots.txt says no"
         return []
+    rule = site_rules().get(_key(url))
+    if rule and rule.get("adapter"):  # a site with its own small reader (scout/own_adapters.py)
+        from . import own_adapters
+        jobs = own_adapters.read(rule["adapter"], site, url, rule, company, today, notes)
+        notes["step"] = f"adapter {rule['adapter']}" if jobs else ""
+        notes["requests"] = site.requests
+        return [j for j in dict((j["url"], j) for j in jobs if j).values()]
     page = site.get(url)
     if page is None:
         notes["status"] = "careers page not found"
         return []
     page_url = getattr(site, "final_url", url)
     notes["page"] = page
-    rule = site_rules().get(_key(url))
     if rule:  # a site with a link pattern in data/own_sites.csv
         jobs = read_pattern(site, page, page_url, rule, company, notes, today)
         notes["step"] = "link pattern" if jobs else ""

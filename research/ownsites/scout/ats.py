@@ -452,36 +452,44 @@ def _same_company(name, other):
 # used when the company's own careers page links to them.
 def _guesses(name, website):
     """Boards whose id is the company's name, on the ATSs where that can be tried.
-    Where the feed shows the company name, it has to match."""
-    out = []
-
-    def attempt(ats, slug, url, check):
-        try:
-            if check(_get(url)):
-                out.append((ats, slug))
-        except (requests.RequestException, ValueError, AttributeError, TypeError):
-            pass
+    Where the feed shows the company name, it has to match. The tries are independent web
+    requests, so they run a few at a time (the result is the same, in the same order)."""
+    tries = []  # (ats, slug, url, check) for one request each; ("group", ...) for the no-name feeds
 
     for slug in _slugs(name, website):
-        attempt("Greenhouse", slug, f"https://boards-api.greenhouse.io/v1/boards/{slug}",
-                lambda d: _same_company(name, d.get("name")))
-        attempt("Ashby", slug, f"https://api.ashbyhq.com/posting-api/job-board/{slug}",
-                lambda d: bool(d.get("jobs")))
-        attempt("Lever", slug, f"https://api.lever.co/v0/postings/{slug}?mode=json&limit=1",
-                lambda d: isinstance(d, list) and bool(d))
-        attempt("Workable", slug, f"https://apply.workable.com/api/v1/widget/accounts/{slug}",
-                lambda d: bool(d.get("jobs")) and _same_company(name, d.get("name")))
-        attempt("SmartRecruiters", slug, f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?limit=1",
-                lambda d: bool(d.get("content")) and
-                _same_company(name, (d["content"][0].get("company") or {}).get("name")))
-        attempt("Recruitee", slug, f"https://{slug}.recruitee.com/api/offers/",
-                lambda d: bool(d.get("offers")) and _same_company(name, d["offers"][0].get("company_name")))
-        for ats, board in (("Teamtailor", slug), ("Personio", f"{slug}.jobs.personio.de"),
-                           ("Personio", f"{slug}.jobs.personio.com")):
-            if _count(ats, board, name) > 0:  # these feeds carry no company name; the address is the company's own
-                out.append((ats, board))
-                break
-    return out
+        tries += [
+            ("Greenhouse", slug, f"https://boards-api.greenhouse.io/v1/boards/{slug}",
+             lambda d: _same_company(name, d.get("name"))),
+            ("Ashby", slug, f"https://api.ashbyhq.com/posting-api/job-board/{slug}",
+             lambda d: bool(d.get("jobs"))),
+            ("Lever", slug, f"https://api.lever.co/v0/postings/{slug}?mode=json&limit=1",
+             lambda d: isinstance(d, list) and bool(d)),
+            ("Workable", slug, f"https://apply.workable.com/api/v1/widget/accounts/{slug}",
+             lambda d: bool(d.get("jobs")) and _same_company(name, d.get("name"))),
+            ("SmartRecruiters", slug, f"https://api.smartrecruiters.com/v1/companies/{slug}/postings?limit=1",
+             lambda d: bool(d.get("content")) and
+             _same_company(name, (d["content"][0].get("company") or {}).get("name"))),
+            ("Recruitee", slug, f"https://{slug}.recruitee.com/api/offers/",
+             lambda d: bool(d.get("offers")) and _same_company(name, d["offers"][0].get("company_name"))),
+            ("group", slug, None, None)]
+
+    def run(item):
+        ats, slug, url, check = item
+        if ats == "group":
+            for kind, board in (("Teamtailor", slug), ("Personio", f"{slug}.jobs.personio.de"),
+                                ("Personio", f"{slug}.jobs.personio.com")):
+                if _count(kind, board, name) > 0:  # these feeds carry no company name; the address is the company's own
+                    return (kind, board)
+            return None
+        try:
+            if check(_get(url)):
+                return (ats, slug)
+        except (requests.RequestException, ValueError, AttributeError, TypeError):
+            pass
+        return None
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        return [hit for hit in pool.map(run, tries) if hit]
 
 
 def _looks_like(name, website, board):
@@ -569,7 +577,19 @@ def detect(name, website="", careers=""):
         if count < 0:
             return ats, board, f"Feed error ({ERRORS.get((ats, board), 'unknown')})", 0
         return ats, board, "No feed found", 0
+    page = careers or website
+    if own_careers_page(page):  # no hiring system: the ads on the company's own careers page
+        count = _count("Website", page, name)
+        if count > 0:
+            return "Website", page, "OK (job ads on the company's own site)", count
     return "", "", "No feed found", 0
+
+
+def own_careers_page(address):
+    """A full careers-page address (not just a domain), worth reading with the own-site reader.
+    Only these are tried, so plain company domains cost no extra time in detection."""
+    parsed = urlparse(address if "//" in str(address) else f"https://{address}")
+    return bool(parsed.hostname) and (parsed.path.strip("/") != "" or parsed.hostname.split(".")[0] in ("careers", "jobs"))
 
 
 def detect_many(companies, workers=6):

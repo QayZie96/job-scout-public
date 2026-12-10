@@ -16,7 +16,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
-      - run: python research/ownsites/check.py sites_pattern.csv
+      - run: python research/ownsites/check.py sites_adapters.csv
       - run: |
           git config user.name "research-bot"
           git config user.email "bot@users.noreply.github.com"

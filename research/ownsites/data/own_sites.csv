@@ -1,14 +1,33 @@
-company,careers_url,ad_pattern,keep_label,place,title_pattern
-GEK TERNA Group,https://www.gekterna.com/human-resources/,gekterna\.com/available_jobs/[^/]+/?$,,Greece,
-TERNA Energy,https://www.terna-energy.com/human-resources/career-opportunities/,terna-energy\.com/career-opportunities/[^/]+/?$,,Greece,
-ELINOIL,https://elin.gr/anthrwpino-dynamiko/kariera/diathesimes-theseis/,elin\.gr/available-jobs/[^/]+/?$,,Greece,
-Hellenic Train,https://www.hellenictrain.gr/job-openings/,hellenictrain\.gr/job-openings/[^/]+/?$,,Greece,
-Kleemann SA,https://kleemannlifts.com/el/career/available-jobs,kleemannlifts\.com/el/career/job/\d+$,,Greece,
-Diana Shipping Services S.A.,https://www.dianashippingservices.com/careers-shore,dianashippingservices\.com/job-opening/[^/]+$,,"Athens, Greece",
-Karelia Tobacco,https://www.karelia.gr/oi-anthropoi-mas/,karelia\.gr/job/[^/]+/?$,,Greece,Τίτλος θέσης\s+(.+)\s+Τμήμα\s.+?\sΣύμβαση
-Katikies,https://www.katikies.com/jobs,katikies\.com/jobs/[^/]+/?$,,Greece,
-Jumbo,https://corporate.e-jumbo.gr/eykairies-karieras/theseis-ergasias/,e-jumbo\.gr/eykairies-karieras/theseis-ergasias/[^/?]+/(?:\?.*)?$,^\s*Ελλάδα,Greece,
-Adacom SA,https://www.adacom.com/company/careers/,adacom\.com/company/careers/[a-z0-9-]+/?$,,"Athens, Greece",
-Piraeus Port Authority (OLP SA),https://www.olp.gr/en/job-opportunities,olp\.gr/en/job-opportunities/[^/]+$,,"Piraeus, Greece",
-Hellenic Development Bank,https://hdb.gr/category/theseis-ergasias/trexouses-theseis-ergasias/,hdb\.gr/prokiryxi-thesis-[^/]+/?$,,"Athens, Greece",
-Euroins,https://www.euroins.gr/careers,euroins\.gr/careers/[^/]+$,,Greece,
+company,careers_url,ad_pattern,keep_label,place,title_pattern,adapter
+GEK TERNA Group,https://www.gekterna.com/human-resources/,gekterna\.com/available_jobs/[^/]+/?$,,Greece,,
+TERNA Energy,https://www.terna-energy.com/human-resources/career-opportunities/,terna-energy\.com/career-opportunities/[^/]+/?$,,Greece,,
+ELINOIL,https://elin.gr/anthrwpino-dynamiko/kariera/diathesimes-theseis/,elin\.gr/available-jobs/[^/]+/?$,,Greece,,
+Hellenic Train,https://www.hellenictrain.gr/job-openings/,hellenictrain\.gr/job-openings/[^/]+/?$,,Greece,,
+Kleemann SA,https://kleemannlifts.com/el/career/available-jobs,kleemannlifts\.com/el/career/job/\d+$,,Greece,,
+Diana Shipping Services S.A.,https://www.dianashippingservices.com/careers-shore,dianashippingservices\.com/job-opening/[^/]+$,,"Athens, Greece",,
+Karelia Tobacco,https://www.karelia.gr/oi-anthropoi-mas/,karelia\.gr/job/[^/]+/?$,,Greece,Τίτλος θέσης\s+(.+)\s+Τμήμα\s.+?\sΣύμβαση,
+Katikies,https://www.katikies.com/jobs,katikies\.com/jobs/[^/]+/?$,,Greece,,
+Jumbo,https://corporate.e-jumbo.gr/eykairies-karieras/theseis-ergasias/,e-jumbo\.gr/eykairies-karieras/theseis-ergasias/[^/?]+/(?:\?.*)?$,^\s*Ελλάδα,Greece,,
+Adacom SA,https://www.adacom.com/company/careers/,adacom\.com/company/careers/[a-z0-9-]+/?$,,"Athens, Greece",,
+Piraeus Port Authority (OLP SA),https://www.olp.gr/en/job-opportunities,olp\.gr/en/job-opportunities/[^/]+$,,"Piraeus, Greece",,
+Hellenic Development Bank,https://hdb.gr/category/theseis-ergasias/trexouses-theseis-ergasias/,hdb\.gr/prokiryxi-thesis-[^/]+/?$,,"Athens, Greece",,
+Euroins,https://www.euroins.gr/careers,euroins\.gr/careers/[^/]+$,,Greece,,
+SKY express,https://www.skyexpress.gr/en/company/careers,,,Greece,,skyexpress
+Optima bank,https://www.optimabank.gr/omilos/anthrwpino-dunamiko/theseis-ergasias/,,,Greece,,optima
+Sklavenitis,https://jobs.sklavenitis.gr/diathesimestheseis,,,Greece,,sklavenitis
+AB Vassilopoulos,https://careers.ab.gr/efkairies-karieras,,,Greece,,ab
+Praktiker,https://careers.praktiker.gr/,,,Greece,,praktiker
+Lidl Hellas,https://team.lidl.gr/anazitisi-ergasias-lidl-ellas,,,Greece,,lidl
+IBM Greece,https://www.ibm.com/careers/search?field_keyword_05%5B0%5D=Greece,,,Greece,,ibm
+Generali Hellas,https://www.generali.gr/el/h-etairia/kariera-sti-generali/theseis-ergasias-ypobolh-biografikou,,,"Athens, Greece",,generali
+Interlife,https://www.interlife.gr/Career/Pages/Career.aspx,,,Greece,,interlife
+Seanergy Maritime Holdings,https://www.seanergymaritime.com/en/contact/careers,,,"Glyfada, Greece",,seanergy
+Star Bulk Carriers,https://www.starbulk.com/gr/en/on-shore/,,,"Athens, Greece",,starbulk
+Piraeus Container Terminal (PCT),https://www.pct.com.gr/careers,,,"Piraeus, Greece",,pct
+Sarmed Logistics,https://www.sarmed.gr/web/jobsgr-2/,,,Greece,,sarmed
+ELTA Hellenic Post,https://www.elta.gr/eukairies-karieras-3,,,Greece,,elta
+Louis Hotels,https://www.louishotels.com/careers,,,Greece,,louis
+Iatriko Athinon,https://www.iatriko.gr/efkairies-karieras/,iatriko\.gr/eukairies_karieras/[^/]+/?$,,"Athens, Greece",,
+DEPA,https://www.depa.gr/domi-omilou/stelexon/,depa\.gr/domi-omilou/stelexon/[^/]+/?$,,"Athens, Greece",,
+ERT,https://www.ert.gr/etairia/theseis-ergasias/,ert\.gr/etairia/theseis-ergasias/[^/]+/?$,,"Athens, Greece",,
+DSV Greece,https://www.dsv.com/en/careers/job-search?query=&location=Greece,dsv\.com/en/careers/job-search/joboffer/v2/[^/?]+$,,Greece,,
