@@ -35,6 +35,7 @@ MAX_ADS = 40         # ad pages opened per site and run
 GIVE_UP_AFTER = 6    # ... but stop when this many ad pages in a row have no JobPosting data
 BUDGET = 90          # seconds per site, all steps together
 MAX_BYTES = 3_000_000
+MAX_JSON_BYTES = 20_000_000  # a site's whole job list in one answer (AB's is ~4 MB)
 BOT_UA = {"User-Agent": UA["User-Agent"], "Accept-Language": "el-GR,el;q=0.9,en;q=0.8"}
 
 # words in a link (address or text) that suggest a single job ad, in English and Greek
@@ -91,7 +92,7 @@ class _Site:
     def allowed(self, url):
         return self.robots is None or self.robots.can_fetch(UA["User-Agent"], url)
 
-    def _raw(self, url, method="GET", body=None, headers=None):
+    def _raw(self, url, method="GET", body=None, headers=None, max_bytes=MAX_BYTES):
         with self.lock:
             wait = self.last + GAP - time.monotonic()
             if wait > 0:
@@ -104,7 +105,7 @@ class _Site:
         if response.status_code == 404 or response.status_code >= 500:
             return None
         response.raise_for_status()
-        body = response.raw.read(MAX_BYTES, decode_content=True)
+        body = response.raw.read(max_bytes, decode_content=True)
         self.final_url = response.url
         return decode(body, response.headers.get("content-type", ""))
 
@@ -119,7 +120,7 @@ class _Site:
             return None
         text = self._raw(url, "GET" if body is None else "POST", body,
                          {"Accept": "application/json", **({"Content-Type": "application/json"} if body is not None else {}),
-                          **(headers or {})})
+                          **(headers or {})}, MAX_JSON_BYTES)
         return None if text is None else json.loads(text)
 
 
