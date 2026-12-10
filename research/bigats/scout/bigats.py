@@ -252,41 +252,6 @@ def _manatal(board, company):
     return out
 
 
-_ICIMS_CARD = re.compile(r'<li class="iCIMS_JobCardItem">(.*?)</li>', re.S | re.I)
-
-
-def _icims(board, company):
-    """Classic iCIMS boards (careers-<x>.icims.com): the search list, read as the site's own iframe page."""
-    host = board.strip("/")
-    out, seen = [], set()
-    for page in range(0, 10):
-        response = _call(requests.get, f"https://{host}/jobs/search", headers=BROWSER,
-                         params={"ss": 1, "in_iframe": 1, "pr": page})
-        response.raise_for_status()
-        new = 0
-        for card in _ICIMS_CARD.findall(response.text):
-            link = re.search(r'href="(https?://[^"]*/jobs/(\d+)/[^"]*)"', card)
-            if not link or link.group(2) in seen:
-                continue
-            seen.add(link.group(2))
-            new += 1
-            title = re.search(r"<h3[^>]*>(.*?)</h3>", card, re.S)
-            title = clean(unescape(title.group(1))) if title else ""
-            place = re.search(r"Location</span>\s*</dt>\s*<dd[^>]*>\s*<span[^>]*>(.*?)</span>", card, re.S)
-            place = clean(unescape(place.group(1))) if place else ""
-            text = re.search(r'<div class="col-xs-12 description">(.*?)</div>', card, re.S)
-            if re.search(r"express (?:your )?interest|general application", title, re.I):
-                continue  # an open CV form, not a job
-            if place and not in_greece(place.replace("GR-", "Greece ")):
-                continue
-            out.append(job(company, title, company, link.group(1).split("?")[0],
-                           location=re.sub(r"^GR-", "", place) + (", Greece" if place.startswith("GR-") else ""),
-                           description=text.group(1) if text else "", job_id=link.group(2)))
-        if not new:
-            break
-    return out
-
-
 def _jibe(board, company):
     """Jibe (iCIMS Talent Cloud) career sites such as www.pepsicojobs.com: /api/jobs?country=Greece."""
     host = board.strip("/")
@@ -364,7 +329,8 @@ def _talentsoft(board, company):
     offers = data.get("offers") if isinstance(data, dict) else data
     out = []
     for o in offers or []:
-        link = o.get("url") or o.get("offerUrl") or o.get("link") or ""
+        link = next((str(v) for k, v in o.items() if re.search(r"url|link", k, re.I) and
+                     str(v).startswith(("http", "/"))), "")
         link = link if link.startswith("http") else (f"https://{urlparse(base).hostname}{link}" if link else "")
         out.append(job(company, o.get("title"), company, link or f"{base}#{o.get('offerReference')}",
                        location=o.get("location") or o.get("locationLabel") or "Greece",
@@ -373,7 +339,7 @@ def _talentsoft(board, company):
     return out
 
 
-FETCHERS.update({"TalentLyft": _talentlyft, "Manatal": _manatal, "iCIMS": _icims, "Jibe": _jibe,
+FETCHERS.update({"TalentLyft": _talentlyft, "Manatal": _manatal, "Jibe": _jibe,
                  "CSOD": _csod, "Talentsoft": _talentsoft})
 
 

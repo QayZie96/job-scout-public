@@ -23,7 +23,20 @@ def one(row):
     return row, jobs, error, round(time.monotonic() - start, 1)
 
 
+def offer_keys():
+    """Debug: the fields of the first Talentsoft offer (to find its link)."""
+    import json, re, requests
+    page = requests.get("https://toyota-forklifts.gr/kariera/", headers=bigats.BROWSER, timeout=25).text
+    found = re.search(r'<script[^>]*id="offers-data"[^>]*>(.*?)</script>', page, re.S)
+    data = json.loads(found.group(1)) if found else {}
+    offers = data.get("offers") if isinstance(data, dict) else data
+    print("OFFER", {k: str(v)[:120] for k, v in (offers or [{}])[0].items()})
+    print("LINKS", sorted(set(re.findall(r'href="([^"]*(?:offre|offer|job|kariera)[^"]*)"', page)))[:20])
+
+
 def main():
+    if "keys" in sys.argv:
+        return offer_keys()
     with open(os.path.join(HERE, "data", "big_boards.csv"), encoding="utf-8") as handle:
         rows = list(csv.DictReader(handle))
     only = set(sys.argv[1:])

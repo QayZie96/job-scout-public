@@ -17,7 +17,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
-      - run: python research/bigats/check.py TalentLyft Manatal iCIMS Jibe CSOD Talentsoft Teamtailor Recruitee SmartRecruiters
+      - run: python research/bigats/check.py keys; python research/bigats/check.py Talentsoft
       - run: |
           git config user.name "research-bot"
           git config user.email "bot@users.noreply.github.com"
