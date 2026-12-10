@@ -61,26 +61,27 @@ def probes():
     """Where single ads live on sites whose job lists have no links (for the adapters' links)."""
     import requests
     found = {}
-    for src, words in (("https://careers.ab.gr/js/routing", r".{0,160}vacanc.{0,200}"),
-                       ("https://www.skyexpress.gr/main-YDLDWCJL.js", r".{0,200}careers.{0,200}"),
-                       ("https://careers.praktiker.gr/assets/AvailableJobs-BtUGDpee.js", r".{0,200}(?:navigate|path|href|to:).{0,200}")):
-        try:
-            text = requests.get(src, headers=website.BOT_UA, timeout=20).text
-            found[src] = {"kb": len(text) // 1024, "matches": re.findall(words, text, re.I)[:25]}
-        except Exception as exc:  # noqa: BLE001
-            found[src] = {"error": str(exc)[:200]}
-    for api in ("https://careers.ab.gr/api/vacancy/?sort=created&sortDir=DESC",
-                "https://careers.ab.gr/api/vacancy/?sort=created&sortDir=DESC&pageNumber=2",
-                "https://careers.ab.gr/api/vacancy/?sort=created&sortDir=DESC&page=2"):
+    try:
+        routing = requests.get("https://careers.ab.gr/js/routing", headers=website.BOT_UA, timeout=20).json()
+        routes = routing.get("routes") or routing
+        found["ab routes"] = {k: v.get("tokens") for k, v in routes.items()
+                              if not k.startswith(("admin", "rest_")) and re.search(r"vacanc|api", k + json.dumps(v.get("tokens")))}
+    except Exception as exc:  # noqa: BLE001
+        found["ab routes"] = str(exc)[:200]
+    base = "https://careers.ab.gr/api/vacancy/"
+    for api in (base + "2?sort=created&sortDir=DESC", base + "?sort=created&sortDir=DESC&p=2",
+                base + "?sort=created&sortDir=DESC&offset=10", base + "?sort=created&sortDir=DESC&maxPerPage=100",
+                base + "?sort=created&sortDir=DESC&limit=100", base + "?sort=created&sortDir=DESC&pagina=2",
+                base + "page/2?sort=created&sortDir=DESC", "https://careers.ab.gr/vacature/external/570743"):
         try:
             r = requests.get(api, headers={**website.BOT_UA, "Accept": "application/json"}, timeout=20)
-            info = {"status": r.status_code, "type": r.headers.get("content-type"), "start": r.text[:300]}
+            info = {"status": r.status_code, "type": r.headers.get("content-type"), "final": r.url}
             try:
                 d = r.json()
                 info["ids"] = [v.get("id") for v in d.get("vacancies") or []]
                 info["meta"] = {k: v for k, v in (d.get("meta") or {}).items() if not isinstance(v, (list, dict))}
             except ValueError:
-                pass
+                info["title"] = re.findall(r"<title>(.*?)</title>", r.text, re.S)[:1]
             found[api] = info
         except Exception as exc:  # noqa: BLE001
             found[api] = str(exc)[:200]
