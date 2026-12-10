@@ -78,6 +78,21 @@ def probes():
                         r'["\'`](/[a-z\-/]*(?:job|career|vacanc|thesi|announce|efkairi|aggel)[a-z\-/:${}.]*)["\'`]', js, re.I)))[:40])
         except Exception as exc:  # noqa: BLE001
             found[page_url] = {"error": str(exc)[:200]}
+    for api in ("https://careers.ab.gr/api/vacancy/?sort=created&sortDir=DESC",
+                "https://careers.ab.gr/api/vacancy/?sort=created&sortDir=DESC&pageNumber=2",
+                "https://careers.ab.gr/api/vacancy/?sort=created&sortDir=DESC&page=2"):
+        try:
+            r = requests.get(api, headers={**website.BOT_UA, "Accept": "application/json"}, timeout=20)
+            info = {"status": r.status_code, "type": r.headers.get("content-type"), "start": r.text[:300]}
+            try:
+                d = r.json()
+                info["ids"] = [v.get("id") for v in d.get("vacancies") or []]
+                info["meta"] = {k: v for k, v in (d.get("meta") or {}).items() if not isinstance(v, (list, dict))}
+            except ValueError:
+                pass
+            found[api] = info
+        except Exception as exc:  # noqa: BLE001
+            found[api] = str(exc)[:200]
     try:
         crowe = ats.fetch("Workable", "sol-crowe", "Crowe Greece")
         found["workable sol-crowe"] = [(j["title"], j["location"]) for j in crowe]
@@ -131,7 +146,7 @@ def main():
                     writer.writerow([name, e.get("website"), e.get("ats"), e.get("board"), e.get("status")])
     except Exception as exc:  # noqa: BLE001
         print("live state failed:", exc)
-    if "adapters" in name:
+    if "adapters" in sys.argv[-1]:
         probes()
     hits = [r for r, _d in results if r["jobs"]]
     print(f"{len(hits)} of {len(results)} sites gave jobs; {sum(r['jobs'] for r in hits)} jobs")

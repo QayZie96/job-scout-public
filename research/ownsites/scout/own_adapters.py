@@ -268,7 +268,13 @@ def read(name, site, url, rule, company, today, notes):
         notes["status"] = f"no reader called {name}"
         return []
     try:
-        return [j for j in reader(site, url, rule, company, today or datetime.now().date().isoformat(), notes) if j]
+        jobs = [j for j in reader(site, url, rule, company, today or datetime.now().date().isoformat(), notes) if j]
     except (ValueError, KeyError, TypeError, AttributeError) as error:
         notes["status"] = f"reader {name} failed: {error}"[:200]
         return []
+    # these sites list jobs in Greece only: say so where the ad names just a town ("Platanias")
+    if re.search(r"greece|ελλ[αά]δα", rule.get("place") or "", re.I):
+        for j in jobs:
+            if not re.search(r"greece|ελλ[αά]δα|hellas|\bgr\b", j["location"], re.I):
+                j["location"] = f"{j['location']}, Greece" if j["location"] else rule["place"]
+    return jobs
