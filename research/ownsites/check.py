@@ -46,11 +46,14 @@ def one(row):
     }
     detail = dict(out, titles=[(j["title"], j["location"], j["url"], j["posted"]) for j in jobs[:60]],
                   links=links[:60], text=text[:4000])
-    if page:  # the careers page itself, to judge by hand what a custom adapter would need
-        slug = re.sub(r"[^a-z0-9]+", "-", row["company"].lower()).strip("-")[:40]
-        os.makedirs(os.path.join(HERE, "out", "html"), exist_ok=True)
-        with open(os.path.join(HERE, "out", "html", f"{slug}.html"), "w", encoding="utf-8") as handle:
-            handle.write(page[:600_000])
+    if page:  # hints for judging by hand what a custom adapter would need (no raw HTML: it can hold site keys)
+        hints = sorted({h.split("?")[0] for h in re.findall(
+            r'["\'](https?://[^"\'\s]{3,200}|/[^"\'\s]{1,200})["\']', page)
+            if re.search(r"api|ajax|json|graphql|feed|rss|jobs?\b|career|vacanc|search", h, re.I)})[:80]
+        detail["hints"] = hints
+        detail["scripts"] = re.findall(r'<script[^>]+src=["\']([^"\'?]+)', page, re.I)[:40]
+        detail["all_links"] = [(u, t[:60]) for u, t in website.ad_links(page, row["careers_url"])][:120]
+        detail["text"] = re.sub(r"\s+", " ", text)[:15000]
     return out, detail
 
 
