@@ -61,30 +61,18 @@ def probes():
     """Where single ads live on sites whose job lists have no links (for the adapters' links)."""
     import requests
     found = {}
-    try:
-        routing = requests.get("https://careers.ab.gr/js/routing", headers=website.BOT_UA, timeout=20).json()
-        routes = routing.get("routes") or routing
-        found["ab routes"] = {k: v.get("tokens") for k, v in routes.items()
-                              if not k.startswith(("admin", "rest_")) and re.search(r"vacanc|api", k + json.dumps(v.get("tokens")))}
-    except Exception as exc:  # noqa: BLE001
-        found["ab routes"] = str(exc)[:200]
-    base = "https://careers.ab.gr/api/vacancy/"
-    for api in (base + "2?sort=created&sortDir=DESC", base + "?sort=created&sortDir=DESC&p=2",
-                base + "?sort=created&sortDir=DESC&offset=10", base + "?sort=created&sortDir=DESC&maxPerPage=100",
-                base + "?sort=created&sortDir=DESC&limit=100", base + "?sort=created&sortDir=DESC&pagina=2",
-                base + "page/2?sort=created&sortDir=DESC", "https://careers.ab.gr/vacature/external/570743"):
-        try:
-            r = requests.get(api, headers={**website.BOT_UA, "Accept": "application/json"}, timeout=20)
-            info = {"status": r.status_code, "type": r.headers.get("content-type"), "final": r.url}
+    page = requests.get("https://careers.ab.gr/efkairies-karieras", headers=website.BOT_UA, timeout=20).text
+    found["ab page api mentions"] = re.findall(r".{0,200}api/vacancy.{0,300}", page)[:10]
+    found["ab page links"] = sorted(set(re.findall(r'href="([^"]*(?:page|kenis-thesis|efkairies-karieras\?)[^"]*)"', page)))[:40]
+    for src in re.findall(r'<script[^>]+src=["\']([^"\'?]+)', page, re.I):
+        if src.startswith("/") and not src.startswith("//"):
             try:
-                d = r.json()
-                info["ids"] = [v.get("id") for v in d.get("vacancies") or []]
-                info["meta"] = {k: v for k, v in (d.get("meta") or {}).items() if not isinstance(v, (list, dict))}
-            except ValueError:
-                info["title"] = re.findall(r"<title>(.*?)</title>", r.text, re.S)[:1]
-            found[api] = info
-        except Exception as exc:  # noqa: BLE001
-            found[api] = str(exc)[:200]
+                js = requests.get("https://careers.ab.gr" + src, headers=website.BOT_UA, timeout=20).text
+            except Exception:  # noqa: BLE001
+                continue
+            hits = re.findall(r".{0,250}(?:api/vacancy|vacancy_index|pageNumber).{0,350}", js)
+            if hits:
+                found["ab js " + src] = hits[:8]
     try:
         crowe = ats.fetch("Workable", "sol-crowe", "Crowe Greece")
         found["workable sol-crowe"] = [(j["title"], j["location"]) for j in crowe]
