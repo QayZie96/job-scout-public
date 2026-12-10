@@ -61,23 +61,14 @@ def probes():
     """Where single ads live on sites whose job lists have no links (for the adapters' links)."""
     import requests
     found = {}
-    for page_url, words in (("https://careers.ab.gr/efkairies-karieras", r"it-security-specialist|/\d{3,5}/"),
-                            ("https://www.skyexpress.gr/en/company/careers", r"careers/|career/|job"),
-                            ("https://careers.praktiker.gr/", r"job|thesi|announce|aggel|details|id=")):
+    for src, words in (("https://careers.ab.gr/js/routing", r".{0,160}vacanc.{0,200}"),
+                       ("https://www.skyexpress.gr/main-YDLDWCJL.js", r".{0,200}careers.{0,200}"),
+                       ("https://careers.praktiker.gr/assets/AvailableJobs-BtUGDpee.js", r".{0,200}(?:navigate|path|href|to:).{0,200}")):
         try:
-            r = requests.get(page_url, headers=website.BOT_UA, timeout=20)
-            page = website.decode(r.content, r.headers.get("content-type", ""))
-            hrefs = sorted(set(re.findall(r'(?:href|to|path|url)\s*[=:]\s*["\']([^"\'\s]{2,200})', page)))
-            found[page_url] = {"status": r.status_code, "kb": len(page) // 1024,
-                               "matches": [h for h in hrefs if re.search(words, h, re.I)][:60],
-                               "scripts": re.findall(r'<script[^>]+src=["\']([^"\'?]+)', page, re.I)[:20]}
-            for src in found[page_url]["scripts"][:8]:  # route patterns in the site's own scripts
-                if "/" in src and not re.search(r"google|gtm|facebook|cookie|jquery", src, re.I):
-                    js = requests.get(requests.compat.urljoin(page_url, src), headers=website.BOT_UA, timeout=20).text
-                    found[page_url].setdefault("routes", []).extend(sorted(set(re.findall(
-                        r'["\'`](/[a-z\-/]*(?:job|career|vacanc|thesi|announce|efkairi|aggel)[a-z\-/:${}.]*)["\'`]', js, re.I)))[:40])
+            text = requests.get(src, headers=website.BOT_UA, timeout=20).text
+            found[src] = {"kb": len(text) // 1024, "matches": re.findall(words, text, re.I)[:25]}
         except Exception as exc:  # noqa: BLE001
-            found[page_url] = {"error": str(exc)[:200]}
+            found[src] = {"error": str(exc)[:200]}
     for api in ("https://careers.ab.gr/api/vacancy/?sort=created&sortDir=DESC",
                 "https://careers.ab.gr/api/vacancy/?sort=created&sortDir=DESC&pageNumber=2",
                 "https://careers.ab.gr/api/vacancy/?sort=created&sortDir=DESC&page=2"):
