@@ -1,0 +1,109 @@
+{
+ "https://careers.ab.gr/efkairies-karieras": {
+  "status": 200,
+  "kb": 283,
+  "matches": [],
+  "scripts": [
+   "//cdn1.readspeaker.com/script/14496/webReader/webReader.js",
+   "https://maps.googleapis.com/maps/api/js",
+   "https://unpkg.com/@googlemaps/markerclustererplus/dist/index.min.js",
+   "/bundles/fosjsrouting/js/router.js",
+   "/js/routing",
+   "/build/runtime.js",
+   "/build/11.js",
+   "/build/532.js",
+   "/build/werkenbijalfabeta.script.extend.js",
+   "/base/build/runtime.js",
+   "/base/build/692.js",
+   "/base/build/869.js",
+   "/base/build/524.js",
+   "/base/build/950.js",
+   "/base/build/slick-slider.js",
+   "/base/build/458.js",
+   "/base/build/select2.js",
+   "/base/build/box.js",
+   "/base/build/jsrender.js",
+   "/base/build/660.js"
+  ],
+  "routes": []
+ },
+ "https://www.skyexpress.gr/en/company/careers": {
+  "status": 200,
+  "kb": 237,
+  "matches": [],
+  "scripts": [
+   "polyfills-FFHMD2TL.js",
+   "scripts-F3EXOSPH.js",
+   "main-YDLDWCJL.js"
+  ]
+ },
+ "https://careers.praktiker.gr/": {
+  "status": 200,
+  "kb": 12,
+  "matches": [
+   "/assets/AvailableJobs-BUcRmuir.css",
+   "/assets/AvailableJobs-BtUGDpee.js"
+  ],
+  "scripts": []
+ },
+ "https://careers.ab.gr/api/vacancy/?sort=created&sortDir=DESC": {
+  "status": 200,
+  "type": "application/json",
+  "start": "{\"vacancies\":[{\"id\":1635,\"external_id\":\"570743\",\"external_reference\":\"3481e56ba310385163a1212182484d74\",\"created\":\"2026-12-08T17:35:14+01:00\",\"updated\":\"2026-12-09T00:05:12+01:00\",\"slug\":\"it-security-specialist\",\"title\":\"IT Security Specialist\",\"subtitle\":{\"option_values\":[{\"title\":\"\\u039a\\u03b5\\u03",
+  "ids": [
+   1635,
+   1633,
+   1634,
+   1632,
+   1630,
+   1631,
+   1629,
+   1628,
+   1625,
+   1626
+  ],
+  "meta": {
+   "num_total_hits": 92,
+   "pageNumber": 1,
+   "maxPerPage": 10,
+   "totalPageCount": 10,
+   "maxPaginationItems": 2
+  }
+ },
+ "https://careers.ab.gr/api/vacancy/?sort=created&sortDir=DESC&pageNumber=2": {
+  "status": 404,
+  "type": "text/html; charset=UTF-8",
+  "start": "\n<!DOCTYPE html>\n<html lang=\"el\">\n<head>\n        \n            <!-- Google Tag Manager -->\r\n<script nonce=\"bhNX47vqxR35qNtRK+8law==\">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\r\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\r\nj=d.createElement(s),dl=l!='dataL"
+ },
+ "https://careers.ab.gr/api/vacancy/?sort=created&sortDir=DESC&page=2": {
+  "status": 404,
+  "type": "text/html; charset=UTF-8",
+  "start": "\n<!DOCTYPE html>\n<html lang=\"el\">\n<head>\n        \n            <!-- Google Tag Manager -->\r\n<script nonce=\"WTmmBpVr5PDoDM3bQySBdg==\">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\r\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\r\nj=d.createElement(s),dl=l!='dataL"
+ },
+ "workable sol-crowe": [
+  [
+   "Administrative Assistant, TAX Advisory Services Athens",
+   "Athens, Attica, Greece"
+  ],
+  [
+   "Join ΣΟΛ Crowe",
+   "Athens, Attica, Greece"
+  ],
+  [
+   "Junior Auditors",
+   "Athens, Attica, Greece"
+  ],
+  [
+   "Senior Accountant, Business Monitoring Services",
+   "Corfu, Ionian Islands, Greece"
+  ],
+  [
+   "Λογιστής",
+   "Schimatari, Central Greece, Greece"
+  ],
+  [
+   "Λογιστής, Business Monitoring Services, Αθήνα",
+   "Athens, Attica, Greece"
+  ]
+ ]
+}
