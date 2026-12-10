@@ -61,18 +61,25 @@ def probes():
     """Where single ads live on sites whose job lists have no links (for the adapters' links)."""
     import requests
     found = {}
-    page = requests.get("https://careers.ab.gr/efkairies-karieras", headers=website.BOT_UA, timeout=20).text
-    found["ab page api mentions"] = re.findall(r".{0,200}api/vacancy.{0,300}", page)[:10]
-    found["ab page links"] = sorted(set(re.findall(r'href="([^"]*(?:page|kenis-thesis|efkairies-karieras\?)[^"]*)"', page)))[:40]
-    for src in re.findall(r'<script[^>]+src=["\']([^"\'?]+)', page, re.I):
-        if src.startswith("/") and not src.startswith("//"):
-            try:
-                js = requests.get("https://careers.ab.gr" + src, headers=website.BOT_UA, timeout=20).text
-            except Exception:  # noqa: BLE001
-                continue
-            hits = re.findall(r".{0,250}(?:api/vacancy|vacancy_index|pageNumber).{0,350}", js)
-            if hits:
-                found["ab js " + src] = hits[:8]
+    routing = requests.get("https://careers.ab.gr/js/routing", headers=website.BOT_UA, timeout=20).json()
+    routes = routing.get("routes") or routing
+    found["ab vacancy routes"] = {k: "".join(t[1] + (("{" + t[3] + "}") if t[0] == "variable" else "") for t in reversed(v["tokens"]))
+                                  for k, v in routes.items() if "vacanc" in k.lower() and not k.startswith("admin")}
+    gens = set()
+    for src in ("/build/serena.main.js", "/base/build/stimulus.js", "/build/werkenbijalfabeta.script.extend.js"):
+        try:
+            js = requests.get("https://careers.ab.gr" + src, headers=website.BOT_UA, timeout=20).text
+            gens |= set(re.findall(r'Routing\.generate\(\s*["\']([^"\']+)', js))
+            found["ab fetch " + src] = re.findall(r".{0,200}vacanc[a-z_]*_(?:get|search|index|list).{0,300}", js)[:4]
+        except Exception:  # noqa: BLE001
+            pass
+    found["ab generated routes"] = sorted(gens)
+    try:
+        sm = requests.get("https://careers.ab.gr/sitemap.xml", headers=website.BOT_UA, timeout=20).text
+        found["ab sitemap"] = {"kb": len(sm) // 1024, "locs": re.findall(r"<loc>([^<]+)</loc>", sm)[:15],
+                               "kenis": len(re.findall(r"kenis-thesis/\d+", sm))}
+    except Exception as exc:  # noqa: BLE001
+        found["ab sitemap"] = str(exc)[:200]
     try:
         crowe = ats.fetch("Workable", "sol-crowe", "Crowe Greece")
         found["workable sol-crowe"] = [(j["title"], j["location"]) for j in crowe]
