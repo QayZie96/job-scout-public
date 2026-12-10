@@ -1,4 +1,84 @@
 {
+ "https://careers.ab.gr/api/vacancy/map?pageSize=999": {
+  "status": 200,
+  "type": "application/json",
+  "n": 92,
+  "keys": [
+   "address",
+   "company",
+   "id",
+   "latitude",
+   "longitude"
+  ],
+  "first": "{\"id\": 1635, \"latitude\": \"38.0008724\", \"longitude\": \"23.8604858\", \"address\": \"Λ.Σπάτων 81 15344 ΑΘΗΝΑ GRC\", \"company\": \"ΑΒ Βασιλόπουλος\"}",
+  "meta": {
+   "num_total_hits": 9,
+   "pageNumber": 1,
+   "maxPerPage": 1,
+   "totalPageCount": 1,
+   "maxPaginationItems": 0
+  }
+ },
+ "https://careers.ab.gr/api/vacancy/?sort=created&sortDir=DESC&pageSize=999": {
+  "status": 200,
+  "type": "application/json",
+  "n": 92,
+  "keys": [
+   "address",
+   "analytics_data",
+   "attribute_values",
+   "city",
+   "company",
+   "country",
+   "created",
+   "external_id",
+   "external_reference",
+   "featured",
+   "featured_multi_media",
+   "id",
+   "internal_vacancy",
+   "labels",
+   "latitude",
+   "longitude",
+   "main_icon",
+   "max_salary",
+   "min_salary",
+   "new",
+   "option_values",
+   "overview_images",
+   "salary",
+   "show_city",
+   "slug",
+   "subtitle",
+   "title",
+   "updated",
+   "usps",
+   "vacancy_usp_values",
+   "zipcode"
+  ],
+  "first": "{\"id\": 1635, \"external_id\": \"570743\", \"external_reference\": \"3481e56ba310385163a1212182484d74\", \"created\": \"2026-12-08T17:35:14+01:00\", \"updated\": \"2026-12-09T00:05:12+01:00\", \"slug\": \"it-security-specialist\", \"title\": \"IT Security Specialist\", \"subtitle\": {\"option_values\": [{\"title\": \"Κεντρικά Γραφεία\", \"link\": \"/efkairies-karieras/epikheiresiake-monada/kentrika-grapheia\"}]}, \"city\": \"ΑΘΗΝΑ\", \"country\": \"GRC\", \"salary\": {\"localized_format\": \"0,00 €\", \"amount\": \"0\", \"currency\": \"EUR\"}, \"min_salary\": {\"localized_format\": \"0,00 €\", \"amount\": \"0\", \"currency\": \"EUR\"}, \"max_salary\": {\"localized_for",
+  "meta": {
+   "num_total_hits": 92,
+   "pageNumber": 1,
+   "maxPerPage": 10,
+   "totalPageCount": 10,
+   "maxPaginationItems": 2
+  }
+ },
+ "https://careers.ab.gr/api/vacancy/?pageSize=100&pageNumber=2": {
+  "status": 200,
+  "type": "application/json",
+  "n": 0,
+  "keys": [],
+  "first": "",
+  "meta": {
+   "num_total_hits": 92,
+   "pageNumber": 2,
+   "maxPerPage": 10,
+   "totalPageCount": 10,
+   "maxPaginationItems": 2
+  }
+ },
  "workable sol-crowe": [
   [
    "Administrative Assistant, TAX Advisory Services Athens",
