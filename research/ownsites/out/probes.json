@@ -1,50 +1,49 @@
 {
- "https://careers.ab.gr/efkairies-karieras": {
-  "status": 200,
-  "kb": 283,
-  "matches": [],
-  "scripts": [
-   "//cdn1.readspeaker.com/script/14496/webReader/webReader.js",
-   "https://maps.googleapis.com/maps/api/js",
-   "https://unpkg.com/@googlemaps/markerclustererplus/dist/index.min.js",
-   "/bundles/fosjsrouting/js/router.js",
-   "/js/routing",
-   "/build/runtime.js",
-   "/build/11.js",
-   "/build/532.js",
-   "/build/werkenbijalfabeta.script.extend.js",
-   "/base/build/runtime.js",
-   "/base/build/692.js",
-   "/base/build/869.js",
-   "/base/build/524.js",
-   "/base/build/950.js",
-   "/base/build/slick-slider.js",
-   "/base/build/458.js",
-   "/base/build/select2.js",
-   "/base/build/box.js",
-   "/base/build/jsrender.js",
-   "/base/build/660.js"
-  ],
-  "routes": []
- },
- "https://www.skyexpress.gr/en/company/careers": {
-  "status": 200,
-  "kb": 237,
-  "matches": [],
-  "scripts": [
-   "polyfills-FFHMD2TL.js",
-   "scripts-F3EXOSPH.js",
-   "main-YDLDWCJL.js"
+ "https://careers.ab.gr/js/routing": {
+  "kb": 86,
+  "matches": [
+   ":[]},\"optionvalues_sort\":{\"tokens\":[[\"text\",\"\\/admin\\/option\\/values\\/sort\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[],\"schemes\":[]},\"admin_vacancyusps_sort\":{\"tokens\":[[\"text\",\"\\/admin\\/vacancy-usp\\/sort\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[],\"schemes\":[]},\"admin_vacancyusps_values_sort\":{\"tokens\":[[\"text\",\"\\/admin\\/va",
+   "cancy-usp\\/values\\/sort\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[],\"schemes\":[]},\"vacancy_edit\":{\"tokens\":[[\"text\",\"\\/edit\"],[\"variable\",\"\\/\",\"[^\\/]++\",\"id\",true],[\"text\",\"\\/admin\\/vacancy\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[],\"schemes\":[]},\"admin_expiring_vacan",
+   "cies\":{\"tokens\":[[\"text\",\"\\/admin\\/vacancy\\/expiring_vacancies.json\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[],\"schemes\":[]},\"admin_vacancies_expiring\":{\"tokens\":[[\"text\",\"\\/admin\\/vacancy\\/expiring\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[],\"schemes\":[]},\"get_view_data\":{\"tokens\":[[\"text\",\"\\/admin\\/vacancy\\/get-vie",
+   ",\"cvId\",true],[\"text\",\"\\/admin\\/for-you\\/matches\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[\"GET\"],\"schemes\":[]},\"admin_api_for_you_matching_vacancies_html\":{\"tokens\":[[\"variable\",\"\\/\",\"[^\\/]++\",\"cvId\",true],[\"text\",\"\\/admin\\/for-you\\/matching-vacancies\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[\"GET\"],\"schemes\":[]},\"admin_api",
+   "ers\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[\"GET\"],\"schemes\":[]},\"admin_api_for_you_map_marker_popup\":{\"tokens\":[[\"variable\",\"\\/\",\"\\\\d+\",\"vacancyId\",true],[\"text\",\"\\/admin\\/for-you\\/map-marker-popup\"]],\"defaults\":[],\"requirements\":{\"vacancyId\":\"\\\\d+\"},\"hosttokens\":[],\"methods\":[\"GET\"],\"schemes\":[]},\"admin_api_for_you_clear\":{\"tokens\":[[\"text\"",
+   ":[[\"text\",\"\\/admin\\/personal-page\\/resume\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[\"POST\"],\"schemes\":[]},\"admin_api_personal_page_matching_vacancies\":{\"tokens\":[[\"text\",\"\\/admin\\/personal-page\\/matching-vacancies\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[\"POST\"],\"schemes\":[]},\"admin_api_personal_page_nearby_vacancies\":{\"tok",
+   "ens\":[[\"text\",\"\\/admin\\/personal-page\\/nearby-vacancies\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[\"POST\"],\"schemes\":[]},\"admin_api_personal_page_upload_resume\":{\"tokens\":[[\"text\",\"\\/admin\\/personal-page\\/upload-resume\"]],\"defaults\":",
+   "on_list\":{\"tokens\":[[\"text\",\"\\/admin\\/option\\/option-list\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[],\"schemes\":[]},\"admin_api_option_value_vacancy_count\":{\"tokens\":[[\"variable\",\"\\/\",\"[^\\/]++\",\"optionValue\",true],[\"text\",\"\\/admin\\/optionvalue\\/vacancy-count\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[],\"schemes\":[]},\"admin_vac",
+   "ancy_get\":{\"tokens\":[[\"text\",\"\\/admin\\/vacancy\\/\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[],\"schemes\":[]},\"admin_vacancy_get_one\":{\"tokens\":[[\"variable\",\"\\/\",\"[^\\/]++\",\"vacancyId\",true],[\"text\",\"\\/admin\\/vacancy\\/one\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[],\"schemes\":[]},\"admin_vacancy_get_map\":",
+   "{\"tokens\":[[\"text\",\"\\/admin\\/vacancy\\/map\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[],\"schemes\":[]},\"admin_vacancy_favorite\":{\"tokens\":[[\"text\",\"\\/admin\\/vacancy\\/get-favorites\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[],\"schemes\":[]},\"admin_vacancy_count\":{\"tokens\":[[\"text\",\"\\/admin\\/vacancy",
+   "\\/get-count\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[],\"schemes\":[]},\"admin_vacancy_create_vacancy_path\":{\"tokens\":[[\"text\",\"\\/admin\\/vacancy\\/create-vacancy-path\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[],\"schemes\":[]},\"admin_vacancy_site_facets_get\":{\"tokens\":[[\"text\",\"\\/admin\\/vacancy\\/facets\"]],\"defaults\":[],\"requ",
+   "irements\":[],\"hosttokens\":[],\"methods\":[],\"schemes\":[]},\"admin_vacancy_site_get_by_idlist\":{\"tokens\":[[\"text\",\"\\/admin\\/vacancy\\/idlist\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[],\"schemes\":[]},\"admin_vacancy_site_get_grouped_by_city\":{\"tokens\":[[\"text\",\"\\/admin\\/vacancy\\/grouped-by-city\"]],\"defaults\":[],",
+   "\"requirements\":[],\"hosttokens\":[],\"methods\":[],\"schemes\":[]},\"admin_vacancy_site_get_map_settings\":{\"tokens\":[[\"text\",\"\\/admin\\/vacancy\\/get-map-settings\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[],\"schemes\":[]},\"admin_product_get\":{\"tokens\":[[\"text\",\"\\/admin\\/product\\/\"]],\"defaults\":[],\"requirements\":[],\"hosttok",
+   "/geocode-regions\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[\"GET\"],\"schemes\":[]},\"admin_hire_serve\":{\"tokens\":[[\"text\",\"\\/admin\\/hire-serve\\/vacancy\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[\"POST\",\"PUT\",\"DELETE\"],\"schemes\":[]},\"admin_ubeeo_vacancy_push\":{\"tokens\":[[\"variable\",\"\\/\",\"[^\\/]++\",\"externalId\",true],[\"text\",\"\\/admi",
+   "n\\/ubeeo\\/vacancy\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[\"POST\",\"PUT\",\"DELETE\"],\"schemes\":[]},\"admin_hire_serve_open_application_embed\":{\"tokens\":[[\"text\",\"\\/admin\\/open-application-embed\"]],\"d",
+   "xt\",\"\\/admin\\/user\\/users\\/validate-email\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[],\"schemes\":[]},\"admin_external_integration_oracle_push_vacancy\":{\"tokens\":[[\"text\",\"\\/admin\\/external-integration\\/oracle\\/vacancy\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[\"POST\",\"PUT\",\"DELETE\"],\"schemes\":[]},\"admin_api_elements\":{\"tokens\":",
+   "ble\",\"\\/\",\"[^\\/]++\",\"id\",true],[\"text\",\"\\/admin\\/soft-delete\\/modal\\/delete\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[],\"schemes\":[]},\"rest_vacancy_create\":{\"tokens\":[[\"text\",\"\\/rest\\/vacancy\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[\"POST\"],\"schemes\":[]},\"rest_vacancy_delete\":{\"tokens\":[[\"variable\",\"\\/\",\"[^\\/]++\",\"id\",true]",
+   ",[\"text\",\"\\/rest\\/vacancy\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[],\"methods\":[\"DELETE\"],\"schemes\":[]},\"rest_applicant_create\":{\"tokens\":[[\"text\",\"\\/rest\\/applicant\\/applicants\"]],\"defaults\":[],\"requirements\":[],\"ho",
+   "irect\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[[\"text\",\"careers.ab.gr\"]],\"methods\":[],\"schemes\":[]},\"whatsapp_form\":{\"tokens\":[[\"variable\",\"\\/\",\"\\\\d+\",\"vacancy\",true],[\"text\",\"\\/solliciteren\\/whatsapp_form\"]],\"defaults\":{\"vacancy\":null},\"requirements\":{\"vacancy\":\"\\\\d+\"},\"hosttokens\":[[\"text\",\"careers.ab.gr\"]],\"methods\":[],\"schemes\":[]},\"open_application_em",
+   "ults\":[],\"requirements\":[],\"hosttokens\":[[\"text\",\"careers.ab.gr\"]],\"methods\":[],\"schemes\":[]},\"salary_scale_render_form\":{\"tokens\":[[\"variable\",\"\\/\",\"[^\\/]++\",\"vacancy\",true],[\"text\",\"\\/salary-scale-form\"]],\"defaults\":{\"vacancy\":null},\"requirements\":[],\"hosttokens\":[[\"text\",\"careers.ab.gr\"]],\"methods\":[],\"schemes\":[]},\"sample_row_snippet\":{\"tokens\":[[\"text\",\"\\/sam",
+   "/\",\"[^\\/]++\",\"id\",true],[\"text\",\"\\/vacature\\/solliciteer\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[[\"text\",\"careers.ab.gr\"]],\"methods\":[],\"schemes\":[]},\"vacancy_detail_external_id\":{\"tokens\":[[\"variable\",\"\\/\",\"[^\\/]++\",\"id\",true],[\"text\",\"\\/vacature\\/external\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[[\"text\",\"careers.ab.gr\"]],\"methods\":[],\"schemes\":[",
+   "]},\"vacancy_outbound\":{\"tokens\":[[\"variable\",\"\\/\",\"\\\\d+\",\"id\",true],[\"text\",\"\\/vacature\\/outbound\"]],\"defaults\":[],\"requirements\":{\"id\":\"\\\\d+\"},\"hosttokens\":[[\"text\",\"careers.ab.gr\"]],\"methods\":[],\"schemes\":[]}",
+   ",\"vacancy_more_info_modal\":{\"tokens\":[[\"text\",\"\\/modal\"],[\"variable\",\"\\/\",\"[^\\/]++\",\"id\",true],[\"text\",\"\\/meer-info\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[[\"text\",\"careers.ab.gr\"]],\"methods\":[],\"sch",
+   "emes\":[]},\"vacancy_more_info_thanks\":{\"tokens\":[[\"text\",\"\\/thanks\"],[\"variable\",\"\\/\",\"[^\\/]++\",\"id\",true],[\"text\",\"\\/meer-info\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[[\"text\",\"careers.ab.gr\"]],\"methods\":[],\"s",
+   "chemes\":[]},\"get_recently_viewed_vacancies\":{\"tokens\":[[\"text\",\"\\/snippet\\/vacancies\\/recent\"]],\"defaults\":[],\"requirements\":[],\"hosttokens\":[[\"text\",\"careers.ab.gr\"]],\"methods\":[],\"schemes\":[]},\"get_top_vacancies\":{\"tokens\":[[\"text\",\"\\/snippet\\/vacancies\\/top\"]],\"defaults\":[],\"re"
   ]
  },
- "https://careers.praktiker.gr/": {
-  "status": 200,
-  "kb": 12,
+ "https://www.skyexpress.gr/main-YDLDWCJL.js": {
+  "kb": 440,
   "matches": [
-   "/assets/AvailableJobs-BUcRmuir.css",
-   "/assets/AvailableJobs-BtUGDpee.js"
-  ],
-  "scripts": []
+   "sky-fleet\"}},{title:\"footer.company.newsroom\",link:{absolute:!1,base:\"\",suffix:\"/news\"}},{title:\"footer.company.competitions\",link:{absolute:!1,base:\"\",suffix:\"/competitions\"}},{title:\"footer.company.careers\",link:{absolute:!1,base:\"\",suffix:\"/company/careers\"}},{title:\"footer.company.affiliate\",link:{absolute:!1,base:\"https://flights.skyexpress.gr\",suffix:\"/ta?_ga=2.48357859.436591702.1542710878-1876817",
+   "l,resolve:{destinations:En}},{path:\"black-friday\",component:pl,children:nr?[]:[{path:\"\",component:Wo,resolve:{data:Ko},data:{embedded:!0}}]},{path:\"we-are-hiring\",pathMatch:\"full\",redirectTo:\"company/careers\"},{path:\"we-are-hiring/:slug\",redirectTo:\"company/careers\"},{path:\"xmas-contest-2023\",component:Wo,resolve:{data:Ko}},{path:\"crm\",resolve:{translations:Yt},data:{translations:{code:\"crmPassengersType"
+  ]
+ },
+ "https://careers.praktiker.gr/assets/AvailableJobs-BtUGDpee.js": {
+  "kb": 204,
+  "matches": [
+   ".activeDesign]=!0),t}),O=f(()=>({...D.value,color:e.activeColor||e.color,textColor:e.activeTextColor||e.textColor})),k=f(()=>{let t=Math.max(d.value,1+(_.value?2:0)+(h.value?2:0)),n={pgFrom:c.value,pgTo:u.value,ellipsesStart:!1,ellipsesEnd:!1,boundaryStart:!1,boundaryEnd:!1,marginalStyle:{minWidth:`${Math.max(2,String(u.value).length)}em`}};return d.value&&t<u.value-c.value+1&&(t=1+Math.floor(t/2)*2,",
+   "ination.prev},e.modelValue-1)),n.unshift(L({key:`bdn`,disable:e.disable||e.modelValue>=u.value,icon:S.value[2],\"aria-label\":a.lang.pagination.next},e.modelValue+1))),e.input!==!0){i=[];let{pgFrom:r,pgTo:a,marginalStyle:o}=k.value;if(k.value.boundaryStart===!0){let n=c.value===e.modelValue;t.push(L({key:`bns`,style:o,disable:e.disable,label:c.value},c.value,n))}if(k.value.boundaryEnd===!0){let t=u.val",
+   "operty:`og:description`,content:r},ogUrl:{property:`og:url`,content:t},ogImage:{property:`og:image`,content:`https://careers.praktiker.gr/icons/favicon-128x128.png`}},link:{canonical:{rel:`canonical`,href:t}}}})},data(){return{jobsURI:`/api/sinapsi/jobs`,workingPointsCitiesURI:`/api/sinapsi/working-points-cities`,jobs:null,totalJobs:null,allCities:null,selectedOption:null,keywordSearch:``,userSelected",
+   "entPage:l.currentPage,totalJobs:l.totalJobs,jobsPerPage:l.jobsPerPage,onChangePageEvent:r[2]||=e=>u.handlerPageChange(e)},null,8,[`currentPage`,`totalJobs`,`jobsPerPage`])])):m(`v-if`,!0)]),(e(),_(x,{to:`.modals`},[m(` Terms and Conditions Modal `),l.showTerms?(e(),_(T,{key:0,instantApply:l.instantApply,onCloseTermsEvent:u.handlerCloseTerms,onOpenApplicationFormEvent:r[3]||=e=>u.handlerOpenApplicatio"
+  ]
  },
  "https://careers.ab.gr/api/vacancy/?sort=created&sortDir=DESC": {
   "status": 200,
@@ -73,12 +72,12 @@
  "https://careers.ab.gr/api/vacancy/?sort=created&sortDir=DESC&pageNumber=2": {
   "status": 404,
   "type": "text/html; charset=UTF-8",
-  "start": "\n<!DOCTYPE html>\n<html lang=\"el\">\n<head>\n        \n            <!-- Google Tag Manager -->\r\n<script nonce=\"bhNX47vqxR35qNtRK+8law==\">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\r\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\r\nj=d.createElement(s),dl=l!='dataL"
+  "start": "\n<!DOCTYPE html>\n<html lang=\"el\">\n<head>\n        \n            <!-- Google Tag Manager -->\r\n<script nonce=\"jzwQ4pWQCFH/Ph1ZToRFUA==\">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\r\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\r\nj=d.createElement(s),dl=l!='dataL"
  },
  "https://careers.ab.gr/api/vacancy/?sort=created&sortDir=DESC&page=2": {
   "status": 404,
   "type": "text/html; charset=UTF-8",
-  "start": "\n<!DOCTYPE html>\n<html lang=\"el\">\n<head>\n        \n            <!-- Google Tag Manager -->\r\n<script nonce=\"WTmmBpVr5PDoDM3bQySBdg==\">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\r\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\r\nj=d.createElement(s),dl=l!='dataL"
+  "start": "\n<!DOCTYPE html>\n<html lang=\"el\">\n<head>\n        \n            <!-- Google Tag Manager -->\r\n<script nonce=\"VcfNruebEoudL/OQPtVHmQ==\">(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\r\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\r\nj=d.createElement(s),dl=l!='dataL"
  },
  "workable sol-crowe": [
   [
