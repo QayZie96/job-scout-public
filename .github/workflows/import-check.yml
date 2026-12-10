@@ -1,6 +1,9 @@
 name: Import check (research)
 on:
   workflow_dispatch:
+  push:
+    branches: [claude/project-thread-3h8c7l]
+    paths: [research/import/**]
 permissions:
   contents: read
 jobs:
