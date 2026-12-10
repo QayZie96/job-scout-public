@@ -437,8 +437,8 @@ def _titles(page):
     for name, pattern in TITLE_SOURCES:
         found = re.search(pattern, page, re.S | re.I)
         text = clean(unescape(found.group(1))) if found else ""
-        if name != "h1":
-            text = re.split(r"\s+[|–—-]\s+", text)[0].strip()
+        if name != "h1":  # drop the site's name at the end: "Driver | Acme Careers" -> "Driver"
+            text = re.split(r"\s+[|–—]\s+(?!.*\s[|–—]\s)", text)[0].strip()
         if 3 < len(text) < 160:
             out[name] = text
     return out
@@ -466,11 +466,12 @@ def ad_job(page, url, label, rule, company, today):
         posted = re.search(_META.format("article:published_time"), page, re.I)
         titles = _titles(page)
         label = " ".join(label.split())
-        if label and not GENERIC_LABELS.match(label) and len(label) < 160:
+        if label and not GENERIC_LABELS.match(label):
             titles["link"] = label
-        if rule.get("title_pattern"):  # only titles the site's pattern finds, e.g. "Τίτλος θέσης (.+?) Τμήμα"
+        if rule.get("title_pattern"):  # only titles the site's pattern finds, e.g. "Τίτλος θέσης (.+) Τμήμα"
             found_titles = {k: re.search(rule["title_pattern"], v, re.I) for k, v in titles.items()}
             titles = {k: m.group(1).strip() for k, m in found_titles.items() if m}
+        titles = {k: v for k, v in titles.items() if len(v) < 160}
         title = next(iter(titles.values()), "")
         j = job(company, title, company, url, location=rule.get("place", ""),
                 description=_main_text(page), posted=posted.group(1)[:10] if posted else "")

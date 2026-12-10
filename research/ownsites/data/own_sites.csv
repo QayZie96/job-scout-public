@@ -5,7 +5,7 @@ ELINOIL,https://elin.gr/anthrwpino-dynamiko/kariera/diathesimes-theseis/,elin\.g
 Hellenic Train,https://www.hellenictrain.gr/job-openings/,hellenictrain\.gr/job-openings/[^/]+/?$,,Greece,
 Kleemann SA,https://kleemannlifts.com/el/career/available-jobs,kleemannlifts\.com/el/career/job/\d+$,,Greece,
 Diana Shipping Services S.A.,https://www.dianashippingservices.com/careers-shore,dianashippingservices\.com/job-opening/[^/]+$,,"Athens, Greece",
-Karelia Tobacco,https://www.karelia.gr/oi-anthropoi-mas/,karelia\.gr/job/[^/]+/?$,,Greece,Τίτλος θέσης\s+(.+?)\s+Τμήμα\b
+Karelia Tobacco,https://www.karelia.gr/oi-anthropoi-mas/,karelia\.gr/job/[^/]+/?$,,Greece,Τίτλος θέσης\s+(.+)\s+Τμήμα\s.+?\sΣύμβαση
 Katikies,https://www.katikies.com/jobs,katikies\.com/jobs/[^/]+/?$,,Greece,
 Jumbo,https://corporate.e-jumbo.gr/eykairies-karieras/theseis-ergasias/,e-jumbo\.gr/eykairies-karieras/theseis-ergasias/[^/?]+/(?:\?.*)?$,^\s*Ελλάδα,Greece,
 Adacom SA,https://www.adacom.com/company/careers/,adacom\.com/company/careers/[a-z0-9-]+/?$,,"Athens, Greece",
