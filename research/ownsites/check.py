@@ -74,6 +74,23 @@ def probes():
         except ValueError:
             info["start"] = r.text[:200]
         found[api] = info
+    for attempt in range(3):
+        try:
+            site = website._Site("https://careers.ab.gr/efkairies-karieras")
+            orig = website.requests.request
+            seen = []
+            def spy(*a, **k):
+                r = orig(*a, **k)
+                seen.append((a[:2], r.status_code, r.headers.get("content-type"), dict(k.get("headers") or {})))
+                return r
+            website.requests.request = spy
+            from scout import own_adapters
+            jobs = own_adapters.ab(site, "https://careers.ab.gr/efkairies-karieras", {"place": "Greece"}, "AB", "2026-12-10", {})
+            website.requests.request = orig
+            found[f"ab direct {attempt}"] = {"jobs": len(jobs), "first": jobs[:1], "calls": seen}
+        except Exception as exc:  # noqa: BLE001
+            found[f"ab direct {attempt}"] = repr(exc)[:300]
+        time.sleep(3)
     try:
         crowe = ats.fetch("Workable", "sol-crowe", "Crowe Greece")
         found["workable sol-crowe"] = [(j["title"], j["location"]) for j in crowe]
