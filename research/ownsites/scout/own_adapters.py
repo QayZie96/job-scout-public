@@ -107,11 +107,9 @@ def sklavenitis(site, url, rule, company, today, notes):
 
 
 def ab(site, url, rule, company, today, notes):
-    """AB's careers site shows 10 ads a page; its map asks for every ad at once (pageSize=999)."""
-    ajax = {"X-Requested-With": "XMLHttpRequest"}
-    data = site.get_json("https://careers.ab.gr/api/vacancy/map?pageSize=999", headers=ajax) or {}
-    if not data.get("vacancies"):
-        data = site.get_json("https://careers.ab.gr/api/vacancy/?sort=created&sortDir=DESC", headers=ajax) or {}
+    """AB's careers site shows 10 ads a page; asked as its own scripts ask, it gives them all at once."""
+    data = site.get_json("https://careers.ab.gr/api/vacancy/?sort=created&sortDir=DESC&pageSize=999",
+                         headers={"X-Requested-With": "XMLHttpRequest"}) or {}
     out = []
     for v in data.get("vacancies") or []:
         if v.get("internal_vacancy"):
