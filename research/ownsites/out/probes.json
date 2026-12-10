@@ -79,9 +79,6 @@
    "maxPaginationItems": 2
   }
  },
- "ab direct 0": "JSONDecodeError('Unterminated string starting at: line 1 column 2999963 (char 2999962)')",
- "ab direct 1": "RecursionError('maximum recursion depth exceeded')",
- "ab direct 2": "RecursionError('maximum recursion depth exceeded')",
  "workable sol-crowe": [
   [
    "Administrative Assistant, TAX Advisory Services Athens",
