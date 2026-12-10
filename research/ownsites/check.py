@@ -1,0 +1,70 @@
+"""Test the generic own-site reader (scout/website.py) on the held-back companies.
+
+Writes out/result.csv (one row per site) and out/details.jsonl (titles, links, page text)."""
+import csv
+import json
+import os
+import re
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+sys.path.insert(0, os.path.dirname(__file__))
+from scout import ats, website  # noqa: E402
+from scout.sources import clean  # noqa: E402
+from scout.text import fold  # noqa: E402
+
+HERE = os.path.dirname(__file__)
+GREEK = re.compile(r"\b(gr|grc|greece|hellas|ελλαδα|athens|αθηνα|attica|αττικη|thessaloniki|θεσσαλονικη|piraeus|πειραια|"
+                   r"heraklion|ηρακλει|patra|πατρα|larisa|λαρισα|crete|κρητη|rhodes|ροδο|mykonos|μυκονο|santorini|σαντοριν|"
+                   r"marousi|μαρουσι|kifisia|κηφισια|halandri|χαλανδρι|aspropyrgos|ασπροπυργο|volos|βολο|ioannina|ιωαννινα)", re.I)
+
+
+def one(row):
+    start = time.monotonic()
+    notes, error, jobs = {}, "", []
+    try:
+        jobs = website.read(row["careers_url"], row["company"], notes=notes)
+    except Exception as exc:  # noqa: BLE001
+        error = f"{type(exc).__name__}: {exc}"[:160]
+    page = notes.get("page") or ""
+    text = clean(re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", page, flags=re.S | re.I))
+    links = website.ad_links(page, row["careers_url"]) if page else []
+    greek = [j for j in jobs if GREEK.search(fold(j["location"])) or not j["location"]]
+    out = {
+        "company": row["company"], "sector": row["sector"], "url": row["careers_url"],
+        "status": notes.get("status") or ("error" if error else "ok"), "error": error,
+        "found_by": notes.get("step", ""), "jobs": len(jobs), "jobs_greece_or_no_place": len(greek),
+        "page_kb": round(len(page) / 1024), "text_chars": len(text),
+        "ad_links": len(links), "sitemap_ads": notes.get("sitemap", 0), "opened": len(notes.get("opened", [])),
+        "requests": notes.get("requests", 0), "seconds": round(time.monotonic() - start, 1),
+        "ats_links": " ".join(f"{a}:{b}" for a, b in ats.find_all(page)[:3]),
+        "iframes": " ".join(re.findall(r'<iframe[^>]+src=["\']([^"\']+)', page, re.I)[:3])[:200],
+        "pdfs": len(re.findall(r'href=["\'][^"\']+\.pdf', page, re.I)),
+        "spa": int(bool(re.search(r'id=["\'](?:root|app|__next)["\']|ng-app|__NEXT_DATA__|data-reactroot', page)) and len(text) < 1500),
+        "sample": " ; ".join(j["title"] + (f" [{j['location']}]" if j["location"] else "") for j in jobs[:4])[:300],
+    }
+    detail = dict(out, titles=[(j["title"], j["location"], j["url"], j["posted"]) for j in jobs[:60]],
+                  links=links[:60], text=text[:4000])
+    return out, detail
+
+
+def main():
+    with open(os.path.join(HERE, "sites.csv"), encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    os.makedirs(os.path.join(HERE, "out"), exist_ok=True)
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(one, rows))
+    with open(os.path.join(HERE, "out", "result.csv"), "w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(results[0][0]))
+        writer.writeheader()
+        writer.writerows(r for r, _d in results)
+    with open(os.path.join(HERE, "out", "details.jsonl"), "w", encoding="utf-8") as handle:
+        for _r, detail in results:
+            handle.write(json.dumps(detail, ensure_ascii=False) + "\n")
+    hits = [r for r, _d in results if r["jobs"]]
+    print(f"{len(hits)} of {len(results)} sites gave jobs; {sum(r['jobs'] for r in hits)} jobs")
+
+
+if __name__ == "__main__":
+    main()
