@@ -106,25 +106,19 @@ def sklavenitis(site, url, rule, company, today, notes):
     return out
 
 
-AB_LINK = "https://careers.ab.gr/efkairies-karieras/{id}/{slug}"
-
-
 def ab(site, url, rule, company, today, notes):
-    out, seen = [], set()
-    for page in range(1, MAX_PAGES + 1):
-        data = site.get_json(f"https://careers.ab.gr/api/vacancy/?sort=created&sortDir=DESC&pageNumber={page}") or {}
-        items = [v for v in data.get("vacancies") or [] if v.get("id") not in seen]
-        if not items:
-            break
-        for v in items:
-            seen.add(v.get("id"))
-            if v.get("internal_vacancy"):
-                continue
-            out.append(job(company, v.get("title"), company, AB_LINK.format(id=v.get("id"), slug=v.get("slug") or ""),
-                           location=(v.get("city") or "").title() or rule["place"],
-                           posted=str(v.get("created") or "")[:10], job_id=v.get("external_id") or v.get("id")))
-        if page >= int((data.get("meta") or {}).get("totalPageCount") or 1):
-            break
+    """AB's careers site shows 10 ads a page; its map asks for every ad at once (pageSize=999)."""
+    ajax = {"X-Requested-With": "XMLHttpRequest"}
+    data = site.get_json("https://careers.ab.gr/api/vacancy/map?pageSize=999", headers=ajax) or {}
+    if not data.get("vacancies"):
+        data = site.get_json("https://careers.ab.gr/api/vacancy/?sort=created&sortDir=DESC", headers=ajax) or {}
+    out = []
+    for v in data.get("vacancies") or []:
+        if v.get("internal_vacancy"):
+            continue
+        link = f"https://careers.ab.gr/kenis-thesis/{v.get('id')}" + (f"/{v['slug']}" if v.get("slug") else "")
+        out.append(job(company, v.get("title"), company, link, location=(v.get("city") or "").title() or rule["place"],
+                       posted=str(v.get("created") or "")[:10], job_id=v.get("external_id") or v.get("id")))
     return out
 
 
