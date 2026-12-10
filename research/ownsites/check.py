@@ -61,6 +61,19 @@ def probes():
     """Where single ads live on sites whose job lists have no links (for the adapters' links)."""
     import requests
     found = {}
+    for api in ("https://careers.ab.gr/api/vacancy/map?pageSize=999",
+                "https://careers.ab.gr/api/vacancy/?sort=created&sortDir=DESC&pageSize=999",
+                "https://careers.ab.gr/api/vacancy/?pageSize=100&pageNumber=2"):
+        r = requests.get(api, headers={**website.BOT_UA, "Accept": "application/json", "X-Requested-With": "XMLHttpRequest"}, timeout=20)
+        info = {"status": r.status_code, "type": r.headers.get("content-type")}
+        try:
+            d = r.json()
+            vs = d.get("vacancies") or []
+            info.update(n=len(vs), keys=sorted(vs[0]) if vs else [], first=json.dumps(vs[0], ensure_ascii=False)[:600] if vs else "",
+                        meta={k: v for k, v in (d.get("meta") or {}).items() if not isinstance(v, (list, dict))})
+        except ValueError:
+            info["start"] = r.text[:200]
+        found[api] = info
     try:
         crowe = ats.fetch("Workable", "sol-crowe", "Crowe Greece")
         found["workable sol-crowe"] = [(j["title"], j["location"]) for j in crowe]
