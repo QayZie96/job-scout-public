@@ -1,30 +1,3 @@
 company,system,board,greek_jobs,seconds,error,first_jobs
-Allianz Greece,Phenom,careers.allianz.com/global/en,11,1.1,,"Senior Risk Manager (Agios Dimitrios, Greece, 173 42) | Assistance Coordinator - Direct Call Center (Agios Dimitrios, Greece, 173 42) | Senior RPA Developer (Agios Dimitrios, Greece, 173 42) | Portfolio Investment Associate (Greece)"
-DHL Greece,Phenom,careers.dhl.com/global/en,5,1.5,,"Courier (Spata, Attiki, Greece) | Customs Customer Contact Agent (Spata, Attiki, Greece) | ASSISTANT ACCOUNTANT (Asprópyrgos, Attiki, Greece) | Ops Trainer (Spata, Attiki, Greece)"
-Kuehne+Nagel,Phenom,jobs.kuehne-nagel.com/global/en,5,1.3,,"Sea Logistic Global Pricing Analyst (Athens/Kallithea) 1 (Kallithea-Athens, Greece) | GS Air Logistics Customs Specialist (Thessaloniki, Greece) | Forklift Driver Contract Logistics (m/f/d) (Mandra, Greece) | Workers/Pickers (m/f/d) (Aspropyrgos, Greece)"
-UPS Greece,Phenom,www.jobs-ups.com/global/en,8,0.7,,"PM Sorter/Loader , Part Time (ATHENS, Greece, 19400) | PM Warehouse Clerk/Sorter F/T (ATHENS, Greece, 19400) | Admin Associate - Brokerage Operations (SPATA, Greece, 19004) | Customer Service Agents (ATHENS, Greece, 19400)"
-Roche Hellas,Phenom,careers.roche.com/global/en,0,0.7,,
-GSK Greece,Phenom,jobs.gsk.com/gb/en,1,0.9,,"Local Study Manager (Local Delivery Lead) (Athens, Attiki, Greece)"
-Merck Greece,Phenom,careers.merckgroup.com/global/en,0,4.3,"HTTPError: 404 Client Error: Not Found for url: https://careers.emdgroup.com/widgets <!doctype html>  <!--[if lt IE 7]>      <html class=""lt-ie7"" lang=""en""> <![endif]-->  <!--[if IE 7]>         <html class=""ie7"" lang=""en""> <![endif]-->  <!--[if IE 8]>         <html class=""ie8"" lang=""e",
-Siemens Healthineers Greece,Phenom,careers.siemens-healthineers.com/global/en,0,1.3,,
-Philips Greece,Phenom,www.careers.philips.com/emea/en,1,1.3,,"Modality Sales Specialist Imaging (MR, CT, DXR) (Athens, Attiki, Greece)"
-GE HealthCare Greece,Phenom,careers.gehealthcare.com/global/en,2,0.7,,"Field Service Engineer (Athens, Attikí, Greece, 151 25) | Digital Analytics Leader (Athens, Attikí, Greece, 151 25)"
-Cisco Greece,Phenom,careers.cisco.com/global/en,7,0.6,,"Software Engineering Technical Leader (Athens, Greece) | Software Engineer Technical Lead – Kubernetes Platform (Athens, Greece) | Senior Security Engineer - Isovalent (Athens, Greece) | Senior SRE - Platform Quality - Isovalent (Athens, Greece)"
-BCG Greece,Phenom,careers.bcg.com/global/en,13,0.5,,"Associate, Greece (Athens, Greece) | AI Tech Consultant - Athens | BCG Platinion (Athens, Greece) | Manager - Athens | BCG Platinion (Athens, Greece) | Consultant, INSEAD MBA Internship, Athens/Greece (Athens, Greece)"
-Philip Morris Greece,Phenom,join.pmicareers.com/gr/gr,5,1.3,,"Senior Commercial Capabilities Specialist (Ασπρόπυργος, Ελλάδα) | Electrical Technician (Ασπρόπυργος, Ελλάδα) | Digital Experience Senior Specialist (12-months Contract) (Ασπρόπυργος, Ελλάδα) | Supervisor Indirect Retail Channels, Kerkyra Greece (Κέρκυρα, Ελλάδα)"
-MSD Greece,Phenom,jobs.msd.com/gb/en,1,0.8,,"Policy Manager - General Pharma (Alimos, Attica, Greece)"
-PwC Greece,Phenom,jobs.gr.pwc.com/gr/en,65,1.9,,Senior SAP Plant Maintenance Consultant (Athens) | Experienced Environmental Professional (Athens) | IT Governance Senior Associate (Athens) | Senior OT Security Engineer (Athens)
-Bristol Myers Squibb Greece,Eightfold,jobs.bms.com/bms.com,0,0.5,,
-Teva Hellas,Eightfold,www.careers.teva/tevapharm.com,1,0.9,,"Associate Director, Global OpEx Capability Building (Greece)"
-Haleon Greece,Eightfold,careers.haleon.com/haleon.com,0,0.6,,
-Cosmote,Eightfold,telekom.eightfold.ai/telekom.com,39,3.8,,QA Automation Engineer (OneApp) (Greece) | Senior Test Engineer - Gigabit Project (Greece) | Backend Developer (OneApp) (Greece) | Full Stack Developer (SD X) (Greece)
-Vodafone Greece,Eightfold,jobs.vodafone.com/vodafone.com,42,1.7,,"Career Opportunities @Tech Hub (Heraklion, Crete) (Greece) | Career Opportunities @ Tech Hub Thessaloniki (Greece) | 2026 Discover Graduate Program Greece | Data & Analytics (Greece) | 2026 Discover Graduate Program Greece | Commercial (Greece)"
-Microsoft Greece,Eightfold,apply.careers.microsoft.com/microsoft.com,0,0.4,HTTPError: 429 Client Error: Too Many Requests for url: https://apply.careers.microsoft.com/api/pcsx/search?domain=microsoft.com&query=&location=Greece&start=0&num=10 Please try again later,
-Citi Greece,TalentBrew,jobs.citi.com/search-jobs/Greece,1,0.6,,"Public Affairs Officer, Vice President (Greece)"
-AstraZeneca Greece,TalentBrew,careers.astrazeneca.com/location/greece-jobs/7684/390903/2,1,0.2,,"Product Specialist Oncology - GI Franchise - Based in Thessaloniki, Fixed-term contract (12 months) (Athens, Attica, Greece)"
-Amgen Hellas,TalentBrew,careers.amgen.com/en/location/greece-jobs/87/390903/2,0,0.6,,
-Baxter Hellas,TalentBrew,jobs.baxter.com/en/location/greece-jobs/152/390903/2,1,0.4,,"Technical Service Engineer (Néo Irákleio, Attica)"
-BD Hellas,TalentBrew,jobs.bd.com/en/location/greece-jobs/159/390903/2,2,1.2,,Sales Representative Surgery North Greece (located at Thessaloniki) (Greece) | Tender Office Representative (Greece)
-Sanofi Hellas,TalentBrew,jobs.sanofi.com/en/location/greece-jobs/2649/390903/2,0,0.3,,
-Takeda Hellas,TalentBrew,jobs.takeda.com/location/greece-jobs/1113/390903/2,0,0.5,,
-Axians Greece,TalentBrew,jobs.vinci.com/en/location/greece-jobs/1440/390903/2,0,1.2,,
+Merck Greece,Phenom,careers.merckgroup.com/global/en,5,1.2,,"Head of Data Standards & CRF Design (all genders) (Maroussi, Attiki, Greece) | Senior Central Data Monitor (all genders) (Maroussi, Attiki, Greece) | Associate Director Clinical Data Manager (all genders) (Maroussi, Attiki, Greece) | Senior Clinical Data Manager (all genders) (Maroussi, Attiki, Greece)"
+Microsoft Greece,Eightfold,apply.careers.microsoft.com/microsoft.com,5,8.3,,"Cloud Solution Architect (Greece, Multiple Locations, Multiple Locations) | Customer Success Account Manager (Greece, Attica, Athens) | Critical Environment Program Manager - Business Operations (Greece, Attica, Athens) | Critical Environment Technician (Greece, Attica, Athens)"
