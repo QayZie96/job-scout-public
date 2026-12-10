@@ -46,6 +46,21 @@ SKIP_LINKS = re.compile(
 SITEMAP_HINT = re.compile(r"job|career|vacanc|position|opening|thes|aggel|ergasi", re.I)
 
 
+def decode(body, content_type=""):
+    """Bytes to text: the charset the server or the page names, else UTF-8, else Greek Windows-1253.
+    (requests guesses ISO-8859-1 when the server names none, which garbles Greek pages.)"""
+    named = re.search(r"charset=[\"']?([\w-]+)", content_type, re.I) or \
+        re.search(rb"<meta[^>]+charset=[\"']?([\w-]+)", body[:4096], re.I)
+    names = [named.group(1)] if named else []
+    names = [n.decode() if isinstance(n, bytes) else n for n in names] + ["utf-8", "cp1253"]
+    for name in names:
+        try:
+            return body.decode(name)
+        except (LookupError, UnicodeDecodeError):
+            continue
+    return body.decode("utf-8", errors="replace")
+
+
 class _Site:
     """One careers site: robots.txt, spacing between requests, time budget."""
 
@@ -85,9 +100,8 @@ class _Site:
             return None
         response.raise_for_status()
         body = response.raw.read(MAX_BYTES, decode_content=True)
-        response.encoding = response.encoding or response.apparent_encoding
         self.final_url = response.url
-        return body.decode(response.encoding or "utf-8", errors="replace")
+        return decode(body, response.headers.get("content-type", ""))
 
     def get(self, url):
         if self.time_left() <= 0 or not self.allowed(url):

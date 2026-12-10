@@ -46,6 +46,11 @@ def one(row):
     }
     detail = dict(out, titles=[(j["title"], j["location"], j["url"], j["posted"]) for j in jobs[:60]],
                   links=links[:60], text=text[:4000])
+    if page:  # the careers page itself, to judge by hand what a custom adapter would need
+        slug = re.sub(r"[^a-z0-9]+", "-", row["company"].lower()).strip("-")[:40]
+        os.makedirs(os.path.join(HERE, "out", "html"), exist_ok=True)
+        with open(os.path.join(HERE, "out", "html", f"{slug}.html"), "w", encoding="utf-8") as handle:
+            handle.write(page[:600_000])
     return out, detail
 
 
