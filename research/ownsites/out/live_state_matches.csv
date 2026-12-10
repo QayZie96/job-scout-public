@@ -1,0 +1,20 @@
+company,website,ats,board,status
+Aeternal Hospitality & Development,https://aeternal.com/,,,No feed found
+Athens International Airport,aia.gr,,,No feed found
+Base.com (BaseLinker),base.com,,,No feed found
+GEK Terna,gekterna.com,,,No feed found
+Goodtime International Entertainment,https://www.good-time.eu/,,,Feed error (HTTPError 429)
+Greece Sotheby's International Realty,https://sothebysrealty.gr/,,,No feed found
+Hellenic Development Bank,http://hdb.gr,,,No feed found
+Heraklion International Airport,https://www.iahc.gr/,,,No feed found
+JUNGHEINRICH GREECE LTD,https://www.jungheinrich.gr,Greenhouse,jungheinrich,OK (matched by company name)
+Jumbo,e-jumbo.gr,,,No feed found
+Karelia Tobacco,karelia.gr,,,No feed found
+Motor Oil Hellas,moh.gr,SuccessFactors,careers.moh.gr,OK (found on careers page)
+NRG,nrg.gr,,,No feed found
+Software Competitiveness International,http://www.softcom-int.com,,,Feed error (HTTPError 429)
+TERNA ENERGY,http://www.terna-energy.com,,,No feed found
+Vinmar International,http://www.vinmar.com,,,Feed error (HTTPError 429)
+XTM International,https://xtm.cloud/,,,Feed error (HTTPError 429)
+Zeus International,https://www.zeusintl.com,,,Feed error (HTTPError 429)
+ΟΜΙΛΟΣ ΓΕΚ ΤΕΡΝΑ / GEK TERNA GROUP,http://www.gekterna.com,,,No feed found
