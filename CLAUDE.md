@@ -11,3 +11,5 @@ The real, private work happens in `job-scout` and `job-scout-app`.
 - Never run code from the private repos here, and never copy private data into this repo.
 - Layout: `scout/` (Python), `data/`, `profiles/`, `tests/`, `docs/`. Tests: `pip install -q gspread requests pytest`
   then `python -m pytest -q`. Don't add `push`/`pull_request` workflow triggers.
+- Nothing runs by itself here: every workflow is by hand only.
+- When a change makes a line here or in `README.md` outdated, rewrite that line in the same pull request.
